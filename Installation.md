@@ -1,0 +1,1 @@
+Info about installation of palmpy.
