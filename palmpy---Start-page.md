@@ -1,0 +1,1 @@
+This is the start page of the palmpy wiki. It is intended to move the documentation to this wiki, as it is more maintainable than the markdown file. The move will be gradual, new info will predominantly be included in this wiki.
