@@ -76,3 +76,47 @@ This section outlines which data must be gathered in order to be able to perform
 | orthoimage           | Ortho-referenced satellite imagery, **raster** format        | swissimage                                 |
 
 *If any of the above vector datasets is not available in vector format, the make_static script may be adapted to incorporate this fact (Hint: change rasterandcuttlm() to cutalti(), which lacks the rasterization step)*
+
+
+## Static File Generation
+
+A big part of the framework is a static file generation script, that should automate a large portion of the required workflow from source geodata to usable PALM static driver file. The script, which is presented in the following sections, evolved over time and went through many iterations. That said, it is nowhere near from perfect and some implementation choices may be questionable. However, it proves to be a valuable tool as it is now and may be used as a starting point for further development, which will most definitely take place.
+
+
+
+### make_static Script
+
+The script requires a namelist file, where vital information about the generation process is defined. All the options in the namelist file are outlined in detail [below](#Namelist). This ranges from information about where input files are stored, to where the palmpy module is located, to the extents of each domain and which variables shall be processed. The script has become quite complex, due to the many existing limitations and requirements that PALM regarding the static driver file. During the creation of this script, some checks were implemented as well, which prevent the creation of an incompatible static driver, which would lead to a lot of time lost creating the required PALM namelists and dynamic driver files. 
+
+Running the script itself is a rather quick action, the time consuming bit lies in the preprocessing of the data. However, should a part of the script fail, for whatever reasons, one needs to delve into the script and find out what is going wrong. To this end, the script itself is commented extensively, which should help to pinpoint the errors. However, some errors may be cryptic to a new user. Please contact the author of this documentation for additional guidance. This may also help to identify and isolate potential bugs in the code, which was tested a lot, but not in a systematic and extensive manner.
+
+Should input files not be available in the formats described above, this would require the script to be adapted to the particular project. It is not possible to create a solution that fits every individual need (at least not in the given timeframe for this project), but the way the script is built up, modifications should be easy to implement. For instance, should a shape file only be available as raster data, one could change the `gdt.rasterandcuttlm()` function to `gdt.cutalti()` function, which lacks the rasterization step. 
+
+The following flowchart provides an insight into the inner workings of the make_static script. The flowchart touches on every aspect of the script, however, not every single line is reproduced. If two lines performed the same action and summarizing them seemed appropriate, this was hence done for better legibility of the flowchart.
+
+From the start to node A, the script reads the namelist, saves the provided information in lists and plots an overview of the case. Between nodes A and B, the process to create the topography and land use arrays are outlined. Between B and C, resolved vegetation and crops are handled. Between C and D, paved surfaces and buildings are set up. Between D and E, street types array is created and all arrays gathered, put into a Dataset and written to a netCDF file. After node E, the process to output the [parameter files](#Parameter File) and [INIFOR namelist](#INIFOR Namelist) is outlined.
+
+
+
+
+
+<img src="palmpy-documentation.assets/flowchart_makestatic-Page-1_v2.png" alt="flowchart_makestatic-Page-1_v2" style="zoom:50%;" />
+
+
+
+<img src="palmpy-documentation.assets/flowchart_makestatic-Page-2.png" alt="flowchart_makestatic-Page-2" style="zoom:50%;" />
+
+
+
+<img src="palmpy-documentation.assets/flowchart_makestatic-Page-3.png" alt="flowchart_makestatic-Page-3" style="zoom:50%;" />
+
+
+
+
+
+<img src="palmpy-documentation.assets/flowchart_makestatic-Page-4.png" alt="flowchart_makestatic-Page-4" style="zoom:50%;" />
+
+<img src="palmpy-documentation.assets/flowchart_makestatic-Page-5.png" alt="flowchart_makestatic-Page-5" style="zoom:50%;" />
+
+<img src="palmpy-documentation.assets/flowchart_makestatic-Page-6_v2.png" alt="flowchart_makestatic-Page-6_v2" style="zoom:50%;" />
+
