@@ -21,7 +21,7 @@ This section contains top level information about the simulation.
 | *rotationangle* | float                   | Angle by which the domain is rotated. Useful in runs with noncyclic BC as specific wind-tunnel like setups. Not really supported at the moment by PALM. |
 | *set_vmag*      | float                   | Estimated velocities that are set by you or INIFOR. Used to calculate a runtime score, that gives a hint about the cases complexity and therefore its runtime. |
 | *simtime*       | float                   | Used to construct the inifor namelist, that is also output when running the make_static.py script. |
-| *veg_format* | string | Write `shp` or `tif` or `tiff` depending on which format your vegetation is. |
+| [*veg_format*](Geodata-for-palmpy#Optional-Resolved-Vegetation) | string | Write `shp` or `tif` or `tiff` depending on which format your vegetation is. |
 | *veg_height_bot* | int | Height of lower border of tree crowns. In Zurich, this is set at three meters. |
 | *surf_data_mode* | string | Future: you can provide land use and pavement shapefiles separately or together. Write `separate` or `together` respectively. |
 | *src_luse_type* | string | Name of the attribute, where the surface type is defined. Default is "OBJEKTART" |
