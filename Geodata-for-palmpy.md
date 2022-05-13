@@ -37,9 +37,9 @@ For Switzerland, source data from swisstopo are mostly available in either Switz
 
 
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/bad_map_projection_south_america.png]]
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/bad_map_projection_south_america.png|ALt Text]]
 
-<center><font size="-1">xkcd comic #2256</font></center>
+>xkcd comic #2256
 
 
 
