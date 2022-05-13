@@ -11,7 +11,8 @@ Quick References:
 
 testlink:
 [Installation target](Installation)
-
+[package header on installation page](Installation#package)
+[test title 2 header on installation page](Installation#test title 2)
 
 ## Introduction 
 
