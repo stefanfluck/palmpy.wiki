@@ -6,8 +6,8 @@
 Get in touch via fluf@zhaw.ch or the issues.
 
 ## Quick Links: 
-- tbd
-
+[All necessary attributes in the shapefiles for palmpy](Geodata-for-palmpy#Quick-Reference-Table)
+[Description of the Namelist parameters](Create-a-static-driver#Namelist)
 
 
 ## Introduction 
