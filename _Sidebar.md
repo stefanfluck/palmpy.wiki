@@ -1,5 +1,5 @@
 - [Home](https://github.com/stefanfluck/palmpy/wiki)
-- [palmpy Installation](https://github.com/stefanfluck/palmpy/wiki/palmpy-Installation)
+- [palmpy Installation](palmpy-Installation)
 - [palmpy Functions](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions)
     - [geodatatools](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions#geodatatools)
     - [makestatictools](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions#makestatictools)
