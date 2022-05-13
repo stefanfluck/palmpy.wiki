@@ -335,7 +335,7 @@ This dictionary governs the assignment of soil type below certain PALM pavement 
 
 
 
-# Adding New Dialects
+## Adding New Dialects
 
 Currently, there are only two dialects included in palmpy, it is the ``tlm`` and a ``custom`` dialect. However, more dialects can be easily implemented by copying and renaming the ``tlm.py`` file and placing it into the ``dictfolder`` location in the palmpy package. To enable the usage of the new dialect, set the ``mapdialect`` namelist parameter to the name of the file, without the ``.py`` extension. To get the script to recognize your new dialect, look for the following section in the `make_static.py` script:
 

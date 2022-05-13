@@ -275,21 +275,19 @@ Possible workflow from a swissTLM BB polygon shape file to a finished resolved f
 2. Create query for ``OBJEKTART != 6 AND OBJEKTART != 12 AND OBJEKTART !=13``. This selects all objects that are **not** vegetation.
 3. Delete the selected features.
 4. Add fields for ``HEIGHT_TOP`` and ``HEIGHT_BOT``
-5. 1. Use the [Field calculator](#Field Calculator) to assign different bulk values for the height fields based on `OBJEKTART`.
-   2. perform [Zonal statistics](#Zonal Statistics) (requires LIDAR DTM minus DOM data (so trees heights are available))
+5. 1. Use the [Field calculator](Useful-Information#Field-Calculator) to assign different bulk values for the height fields based on `OBJEKTART`.
+   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DOM data (so trees heights are available))
 6. Check if the performed actions make sense and are realistic.
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
 ## Street Types (for Emission Modeling)
 
 - *relevant namelist flag:* ``dostreettypes``
 
-<img src="palmpy-documentation.assets\image-20200520113539311.png" alt="image-20200520113539311" style="zoom: 33%;" />
-
-<center><font size="-1">Required streets dataset as polygons (extract south of Zurich airport).</font></center>
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520113539311.png]]
+>Required streets dataset as polygons (extract south of Zurich airport).
 
 - *Required feature type:* Polygon
 - *Required attributes:* ``OBJEKTART``
@@ -297,7 +295,7 @@ Possible workflow from a swissTLM BB polygon shape file to a finished resolved f
 
 
 
-Streets appear in the static driver twofold: once as an area of paved or sealed surfaces and once as dedicated street type array, which classifies streets by their relevance for emission contributions. The latter is only required if PALM is run with chemistry activated. As street information is often available as line features, they need to be [buffered](#Buffer) again. 
+Streets appear in the static driver twofold: once as an area of paved or sealed surfaces and once as dedicated street type array, which classifies streets by their relevance for emission contributions. The latter is only required if PALM is run with chemistry activated. As street information is often available as line features, they need to be [buffered](Useful-Information#Buffer) again. 
 
 *Practical note*: For simulations in Switzerland, streets could be taken from Openstreetmap data or from swissTLM3D data. The OSM street dataset contains a clear classification by street type (highway, trunk, residential etc.), which the PALM street classification system is also built upon. However, The OSM dataset does not include a classification by width. The swissTLM3D street dataset does contain a rough width information under `OBJEKTART`, but not about the "importance" of the road. Depending on the application, either case could be used. 
 
@@ -305,20 +303,19 @@ Streets appear in the static driver twofold: once as an area of paved or sealed 
 
 Possible workflow from a swissTLM3D street shape file with line features to a finished resolved forests shape file, with atmospheric simulations in mind (no emission modeling is intended):
 
-1. Drop all features where the BELAGSART is not paved (e.g. by Select by Expression ![image-20200520112925035](palmpy-documentation.assets\image-20200520112925035.png))
+1. Drop all features where the BELAGSART is not paved (e.g. by Select by Expression [[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520112925035.png]]
 2. Drop all features that are underground (`STUFE < 0`)
-3. Create new field ``RADIUS`` and assign values based on the ``OBJEKTART`` with the [field calculator](#Field Calculator). 
+3. Create new field ``RADIUS`` and assign values based on the ``OBJEKTART`` with the [field calculator](Useful-Information#Field-Calculator). 
 4. Buffer the dataset by the ``RADIUS``. 
-5. If required, assign a field that allows to map a certain amount of traffic to the street type (e.g. classify an actual highway as a highway). The classification mapping is done by the dictionary in the [mapdicts-folder](#dictfolder).
+5. If required, assign a field that allows to map a certain amount of traffic to the street type (e.g. classify an actual highway as a highway). The classification mapping is done by the dictionary in the [mapdicts-folder](palmpy-Functions#dictfolder.dialect).
 
 
 ## Crops
 
 *relevant namelist flag:* ``docropfields``
 
-<img src="palmpy-documentation.assets\image-20200520155154196.png" alt="image-20200520155154196" style="zoom: 80%;" />
-
-<center><font size="-1">Manually recorded fields around Yverdon Airfield.</font></center>
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520155154196.png]]
+>Manually recorded fields around Yverdon Airfield.
 
 - *Required feature type:* Polygon
 - *Required attributes:* ``OBJEKTART``
@@ -326,11 +323,11 @@ Possible workflow from a swissTLM3D street shape file with line features to a fi
 
 
 
-As can be seen in the image in the section [Land Cover (Bodenbedeckung)](#Land Cover (Bodenbedeckung)), potential land cover datasets do not cover the entire land surface sufficiently to allow for a complete definition of surfaces. This is the case for swisstopo datasets, as well as in Openstreetmap datasets. This is especially often the case where farming is done, as the land cover may quickly change (and corn is significantly different from sugar beet from an aerodynamic and climatic point of view). Originally used for a simulation for Yverdon, where unclassified regions mostly were related to farm land, this enters the whole palmpy ecosystem under the name "crops". As swissTLM3D data also does not include farmland information, a way was found to only include farming information into the static driver. Hence, information provided by this file will appear as `vegetation_type = 2` (mixed farming) in the static driver.
+As can be seen in the image in the section [Land Cover (Bodenbedeckung)](#Land-Cover-(Bodenbedeckung)), potential land cover datasets do not cover the entire land surface sufficiently to allow for a complete definition of surfaces. This is the case for swisstopo datasets, as well as in Openstreetmap datasets. This is especially often the case where farming is done, as the land cover may quickly change (and corn is significantly different from sugar beet from an aerodynamic and climatic point of view). Originally used for a simulation for Yverdon, where unclassified regions mostly were related to farm land, this enters the whole palmpy ecosystem under the name "crops". As swissTLM3D data also does not include farmland information, a way was found to only include farming information into the static driver. Hence, information provided by this file will appear as `vegetation_type = 2` (mixed farming) in the static driver.
 
-As mixed farming is a broad term and, as described above, a corn field has very different parameters for LAI and roughness lenght etc. than a sugar beet field. Therefore, crop classes (as listed in the following table as as guidance) can be individually changed by the [namelist](#Namelist) parameters `veg-/pav-/soil-/wat-/bldg-/albedoparchanges`. These parameters also allow individual changes of the base land surface parameters already implemented in PALM. 
+As mixed farming is a broad term and, as described above, a corn field has very different parameters for LAI and roughness lenght etc. than a sugar beet field. Therefore, crop classes (as listed in the following table as as guidance) can be individually changed by the [namelist](Create-a-static-driver#Namelist) parameters `veg-/pav-/soil-/wat-/bldg-/albedoparchanges`. These parameters also allow individual changes of the base land surface parameters already implemented in PALM. 
 
-As mentioned, the following table gives some hints how potential fields could be classified in a GIS. This table can be extended and changed arbitrarily, as 1) all classes will appear as `vegetation_type = 2` anyway, and 2) each change to each class needs to be individually specified in the mentioned [namelist](#Namelist) parameters.
+As mentioned, the following table gives some hints how potential fields could be classified in a GIS. This table can be extended and changed arbitrarily, as 1) all classes will appear as `vegetation_type = 2` anyway, and 2) each change to each class needs to be individually specified in the mentioned [namelist](Create-a-static-driver#Namelist) parameters.
 
 
 
