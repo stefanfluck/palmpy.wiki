@@ -3,7 +3,24 @@
 Below, it will be outlined how the corresponding vector and raster data shall look like to be able to be handled by the script. For each type of data a rough how-to procedure is given on how to perform certain operations in QGIS to reach the required state. It is assumed that a user with minor QGIS experience is able to follow the instructions perfectly fine. Note that the presented procedures are not the only way to achieve the desired outcome - other methods may include leveraging the powerful functions of the [geopandas](https://geopandas.org/) python library or any other GIS Software. It shall be ensured though that the end results fulfills the presented requirements for a usage in the script.
 
 
+#### Quick Reference Table
 
+Entries in brackets are optional or required for preprocessing steps in QGIS.
+
+| **Feature Type**            | **Format** | **Attribute  1** | **Attribute  2** | **Attribute  3** | **Attribute  4** | Attribute 5 |
+| --------------------------- | ---------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------- |
+| *Land Cover (Bodenbedeckung)* | Polygon    | `OBJEKTART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
+| *Single Trees*              | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
+| *Tree Lines*                | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
+| *Resolved Forests*          | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)            | (``OBJEKTART``) |
+| *Streets*                   | Polygon    | `OBJEKTART`      | (`RADIUS`)       | (`STRASSENROUTE`) | (`STUFE`)        | (`BELAGSART`) |
+| *Paved Surfaces*            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
+| *Crop fields*               | Polygon    | `OBJEKTART`      | (`HEIGHT_TOP`)  | (`CROP`)         | (`ID`)           |             |
+| *Building Footprints*       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
+
+
+
+*Information: PALM requires raster data in the static driver file. The script will convert any non-raster data to raster format. The reason for working with vector data for preprocessing is that it is much simpler to edit a vector file than raster data.*
 
 
 ### A note on Coordinate Reference Systems (CRS)
@@ -83,27 +100,6 @@ While raster data requirements are straightforward, it gets more complicated wit
 *Note: A shape file may consist of up to six files with different file endings that separately contain information like attributes, coordinate reference systems, etc. When moving files around on the computer, move all files together. When providing files in a namelist, provide the filename with ``.shp`` in the end.*
 
 In order for the workflow to work, the vector data supplied to the script needs to conform to certain requirements, namely it shall possess certain fields with a certain title and data in a certain format. An overview over the required attribute fields for each file, refer to the following table.
-
-
-
-#### Quick Reference Table
-
-Entries in brackets are optional or required for preprocessing steps in QGIS.
-
-| **Feature Type**            | **Format** | **Attribute  1** | **Attribute  2** | **Attribute  3** | **Attribute  4** | Attribute 5 |
-| --------------------------- | ---------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------- |
-| *Land Cover (Bodenbedeckung)* | Polygon    | `OBJEKTART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
-| *Single Trees*              | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
-| *Tree Lines*                | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
-| *Resolved Forests*          | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)            | (``OBJEKTART``) |
-| *Streets*                   | Polygon    | `OBJEKTART`      | (`RADIUS`)       | (`STRASSENROUTE`) | (`STUFE`)        | (`BELAGSART`) |
-| *Paved Surfaces*            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
-| *Crop fields*               | Polygon    | `OBJEKTART`      | (`HEIGHT_TOP`)  | (`CROP`)         | (`ID`)           |             |
-| *Building Footprints*       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
-
-
-
-*Information: PALM requires raster data in the static driver file. The script will convert any non-raster data to raster format. The reason for working with vector data for preprocessing is that it is much simpler to edit a vector file than raster data.*
 
 
 
