@@ -37,13 +37,12 @@ For Switzerland, source data from swisstopo are mostly available in either Switz
 
 
 
-<img src="palmpy-documentation.assets/bad_map_projection_south_america.png" alt="Bad Map Projection: South America" style="zoom: 67%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/bad_map_projection_south_america.png]]
 
 <center><font size="-1">xkcd comic #2256</font></center>
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
 ### Rastered Data
 
