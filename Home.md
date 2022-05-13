@@ -1,6 +1,6 @@
 <img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/drawing-1590586285799.svg" alt="image-20200520212714236" style="zoom: 150%;" />
 
-# palmpy Documentation
+
 
 **Author**: Stefan Fluck
 Get in touch via fluf@zhaw.ch or [discussions](https://github.com/stefanfluck/palmpy/discussions), or raise issues with the code in the [Issues](https://github.com/stefanfluck/palmpy/issues).
