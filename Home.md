@@ -3,6 +3,7 @@
 # palmpy Framework V1.0 Documentation
 
 **Author**: Stefan Fluck
+Get in touch via fluf@zhaw.ch or the issues.
 
 ## Quick Links: 
 - tbd
