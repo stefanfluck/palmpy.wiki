@@ -20,7 +20,7 @@
     - [Run the script](https://github.com/stefanfluck/palmpy/wiki/Create-a-static-driver#running-the-script)
     - [Output](https://github.com/stefanfluck/palmpy/wiki/Create-a-static-driver#generated-output-by-the-script)
 - [Useful Information](https://github.com/stefanfluck/palmpy/wiki/Useful-Information)
-    - [INIFOR](https://github.com/stefanfluck/palmpy/wiki/Useful-Information#dynamic-driver-generation-with-inifor)
+    - [INIFOR](Useful-Information#dynamic-driver-generation-with-inifor)
     - [VAPOR](https://github.com/stefanfluck/palmpy/wiki/Useful-Information#vapor-visualization)
     - [NCO](https://github.com/stefanfluck/palmpy/wiki/Useful-Information#nco)
     - [CDO](https://github.com/stefanfluck/palmpy/wiki/Useful-Information#cdo)
