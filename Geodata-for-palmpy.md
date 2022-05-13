@@ -8,11 +8,11 @@ Entries in brackets are optional and as such not required to be added in order f
 | **Feature Type**            | **Format** | **Attribute  1** | **Attribute  2** | **Attribute  3** | **Attribute  4** | Attribute 5 |
 | --------------------------- | ---------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------- |
 | [*Satellite Image*](#Orthoimage)           | Raster     |  RGB in 3 channels (standard, no mods needed) |||||
-| [*Terrain DHM*](Topography Data)               | Raster     |  Terrain height (`zt`) per pixel. |||||
+| [*Terrain DHM*](#Topography-Data)               | Raster     |  Terrain height (`zt`) per pixel. |||||
 | [*Land Cover (Bodenbedeckung, bb)*](#Land-Cover-Bodenbedeckung) | Polygon    | `OBJEKTART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
-| *Paved Surfaces*            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
-| *Building Footprints*       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
-| *Rastered 3d Vegetation*    | Raster   | Top Height of tree in pixel |||||
+| [*Paved Surfaces*](#Paved-or-Sealed-Surfaces)            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
+| [*Building Footprints*](#Buildings)       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
+| [*Rastered 3d Vegetation*](#Optional-Resolved-Vegetation)    | Raster   | Top Height of tree in pixel |||||
 | *Single Trees*              | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
 | *Tree Lines*                | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
 | *Resolved Forests*          | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)            | (``OBJEKTART``) |
