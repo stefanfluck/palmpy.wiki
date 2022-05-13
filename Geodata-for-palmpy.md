@@ -4,6 +4,7 @@ Below, it will be outlined how the corresponding vector and raster data shall lo
 # Quick Reference Table
 The following table lists all attributes to the individual shapefiles that are needed, and which information needs to be included in the raster data.
 Entries in brackets are optional and as such not required to be added in order for palmpy to work.
+For more details to each file, click on the file topic and see, which namelist entries are required.
 
 | **Feature Type**            | **Format** | **Attribute  1** | **Attribute  2** | **Attribute  3** | **Attribute  4** | Attribute 5 |
 | --------------------------- | ---------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------- |
