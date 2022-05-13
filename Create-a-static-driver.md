@@ -1,4 +1,4 @@
-### Namelist
+# Namelist
 
 The namelist is used to provide all necessary information to create the static driver file. The namelist is split into different sections, which provide some kind of organization to the namelist file. The namlist is a file that ends in ``.ini``, a common ending for configuration files in Windows and other applications. Below, each section and its parameters are described. 
 
@@ -6,7 +6,7 @@ The namelist is used to provide all necessary information to create the static d
 
 
 
-#### ``[settings]``
+## ``[settings]``
 
 This section contains top level information about the simulation.
 
@@ -29,7 +29,7 @@ This section contains top level information about the simulation.
 
 
 
-#### ``[paths]``
+## ``[paths]``
 
 In this section all paths need to be specified to the required files. The path separator that is used here is ``\`` in windows and ``/`` for linux paths. Preferrably use absolute paths.
 
@@ -55,7 +55,7 @@ In this section all paths need to be specified to the required files. The path s
 
 
 
-#### ``[probes]``
+## ``[probes]``
 
 It is possible to specify probe locations in the namelist. The script will plot their positions on the overview plot and plot probe coordinates respective to each chosen domain.
 
@@ -66,7 +66,7 @@ It is possible to specify probe locations in the namelist. The script will plot 
 
 
 
-#### ``[change_npars]``
+## ``[change_npars]``
 
 In order to change vegetation, pavement, water, soil or albedo parameters individually, set the flags ``dovegpars`` or ``doalbpars`` to ``True`` for each domain. If a flag is set to ``True``, values must be provided or an error is raised (``string index out of range``). In the following,  ``filterarr`` refers to an array which is searched for the ``filtervalue`` - where the search matches, the ``newvalue`` is put into the ``x_pars`` array on the ``npar``'th level (see PALM documentation, PIDS Tables). The four values to be provided can be remembered as: "Set the parameter ``npar`` to ``newvalue`` where the pixel in ``filterarr`` equals ``filtervalue``".
 
@@ -83,7 +83,7 @@ In order to change vegetation, pavement, water, soil or albedo parameters indivi
 
 
 
-#### ``[domain_N]``
+## ``[domain_N]``
 
 For each domain, the following parameters shall be given. 
 
@@ -123,10 +123,7 @@ For each domain, the following parameters shall be given.
 
 
 
-
-<div style="page-break-after: always; break-after: page;"></div>
-
-### Running the Script
+# Running the Script
 
 There are two modes, in which the script can be executed, which is governed by the parameter ``extentsonly``. If this is set to ``True``, the script does not proceed to process the geodata, but instead only shows an overview plot over the choices of domain extents and probe locations and show the results of some implemented tests, that would indicate towards a potential failure of the simulation in PALM. In this way, one can iteratively fine-tune the domaine extents and resolutions in order to achieve a setup that is 1) fulfilling the needs of the user and 2) compliant with the input data expectation by PALM. When a suitable setup is found, the ``extentsonly`` parameter can be set to ``False`` and the whole script can be run.
 
@@ -134,17 +131,17 @@ There are two ways, how the make_static script can be executed. The script can e
 
 
 
-#### Python IDE
+## Python IDE
 
 Running the script in a Python IDE such as Spyder allows the have the namelist file to be open in one tab and the script in the other. This really simplifies changes to the namelist file or also the script, should individual changes be required or some routine fails due to errors in either shape files or the script itself. The script can be run in Spyder by pressing the green run run button or pressing F5 (Spyder v4).
 
 
 
-![image-20200527155914843](palmpy-documentation.assets/image-20200527155914843.png)
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200527155914843.png]]
 
 
 
-#### From the Command Line Interface
+## From the Command Line Interface
 
 The script can also be run from the command line interface, e.g. in a Linux bash environment. With activate palm environment (``source activate palmenv``), run the following code:
 
@@ -156,9 +153,8 @@ This will execute the stript and create the output.
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
-### Generated Output by the Script
+# Generated Output by the Script
 
 The script will generate the following output:
 
@@ -172,19 +168,19 @@ The script will generate the following output:
 
 
 
-#### Static Driver Files
+## Static Driver Files
 
 These static driver files are ready to be used in a palm simulations. However, it is advisable to double check the global attributes that were added to this file. These are critical for a simulation and, among other things, dictate which time of day the simulation starts. An error here may lead to a lot of wasted computational resources. The global attributes can be examined with ``ncdump -h XX_static``.
 
 
 
-#### Domain Overview Plot
+## Domain Overview Plot
 
 This plot shows the defined domain extents and, if defined, the probe locations in the domain. This is great for visually double checking the domain setup and make changes if needed.
 
 
 
-#### Parameter File
+## Parameter File
 
 This file summarizes the whole domain setup and can be used to verify the chosen settings and also as a reference sheet to create the namelist files for the PALM simulation as well. A parameter file may look as follows:
 
@@ -280,7 +276,7 @@ Created: 2020-05-27 16:27:04
 
 As can be seen, all relevant data to setup a PALM namelist are included. It starts with a listing of the time origin of the simulation and the downshift of the topography in z direction, which must be incorporated when defining output on defined altitude levels (e.g. if an output is desired on an xy-section on 3000 m of altitude and a topography shift was done by 450 m, the output level needs to be set to 2550 m **!**). After this, all domains are presented with their corresponding nx, ny and nz values (which can be copied as they are into the PALM namelist), resolutions and, in case of nests, their origin position relative to the parent domain.
 
-A section will also present the number of cells of each domain in the simulation. This will help to decide how many cores will be distributed onto each domain (see also chapter [Limitations on nx and ny](#Limitations on nx and ny) how the choice of cell numbers may affect core distribution). A runtime length score, which is computed from the number of total cells, the anticipated wind speeds and the lowest cell size in the setup, exploits the definition of the CFL criterion (which governs the size of the variable time step) and may provide some guidance in assessing and comparing the specific runtime of cases (as the total length of the simulation is not present, it is only a rough guidance). 
+A section will also present the number of cells of each domain in the simulation. This will help to decide how many cores will be distributed onto each domain (see also chapter [Limitations on nx and ny](Useful-Information#Limitations-on-nx-and-ny) how the choice of cell numbers may affect core distribution). A runtime length score, which is computed from the number of total cells, the anticipated wind speeds and the lowest cell size in the setup, exploits the definition of the CFL criterion (which governs the size of the variable time step) and may provide some guidance in assessing and comparing the specific runtime of cases (as the total length of the simulation is not present, it is only a rough guidance). 
 
 In the following section, each probe location is defined relative to the domain origin. This can be used to define masked output and create high resolution probes. This feature will in the future be better implemented by using the ``virtual_measurement`` module, however, at this point in time the author has not been able to make it work on the speedflyer cluster of the ZHAW.
 
@@ -290,7 +286,7 @@ The file ends with a reminder of manual changes to vegetation/water/pavement_typ
 
 
 
-#### INIFOR Namelist
+## INIFOR Namelist
 
 The script also outputs a ready-to-use namelist that is required to start INIFOR. It contains the necessary information of the parent domain and an end_time, which is to be specified in the palmpy namelist.
 
@@ -306,13 +302,13 @@ An INIFOR namelist may look like this:
 ! Created on 2020-05-27 16:27:04
 ````
 
-So to create a dynamic driver file for a PALM simulation, the COSMO source files need to be transformed into a INIFOR-compatible format and the parent static driver file and this namelist need to be present. Then, INIFOR can be started (see section [Dynamic Driver Generation with INIFOR](#Dynamic Driver Generation with INIFOR) for more guidance).
+So to create a dynamic driver file for a PALM simulation, the COSMO source files need to be transformed into a INIFOR-compatible format and the parent static driver file and this namelist need to be present. Then, INIFOR can be started (see section [Dynamic Driver Generation with INIFOR](Useful-Information#Dynamic-Driver-Generation-with-INIFOR) for more guidance).
 
 
 
-#### tmp-Folder
+## tmp-Folder
 
 The tmp folder contains intermediate files that are created while calling GDAL-based palmpy functions in the make_static script. These can be loaded with the *makestatictools* function ``mst.loadascgeodata()``. 
 
-But, the tmp folder also contains (provided ``cutortho = True`` ) a correctly clipped and resolved orthoimage for each PALM domain of the simulation. This is especially useful when creating a 3D visualization in VAPOR, where a terrain image can be rendered (including it's heights, if ``zt`` is copied into an output file). See section [VAPOR Visualization](#VAPOR Visualization) for more hints.
+But, the tmp folder also contains (provided ``cutortho = True`` ) a correctly clipped and resolved orthoimage for each PALM domain of the simulation. This is especially useful when creating a 3D visualization in VAPOR, where a terrain image can be rendered (including it's heights, if ``zt`` is copied into an output file). See section [VAPOR Visualization](Useful-Information#VAPOR-Visualization) for more hints.
 
