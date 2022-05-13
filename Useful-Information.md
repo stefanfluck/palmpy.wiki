@@ -1,10 +1,10 @@
-### Hints Regarding Domain Creation
+# Hints Regarding Domain Creation
 
-#### Grid Dimensions
+## Grid Dimensions
 
 Choosing valid domain extents can be tricky. There are a few rules that need to be followed, which are explained next. 
 
-#### Limitations on nx and ny
+## Limitations on nx and ny
 
 When choosing the extents of the domains, keep in mind that the resulting number of gridpoints in x and y direction (``nx`` and ``ny``) must match the processor grid that results due to your choice of number of cores. What does that mean? When assigning 24 processor entities (cores, PE) to a domain, the domain will be split into 24 subdomains, one for each processor. With 24 cores, the resulting processor grid will be a 6 by 4 grid (whose dimensions are called ``npex`` and ``npey``). Therefore, your ``nx`` and ``ny`` respectively must be integer divisible by  ``npex`` and ``npey``.  Furthermore, which is a bit more tricky is the fact that ``(nxy+1)/npexy`` must hold with the result containing a factor 2<sup>n </sup> with n >= 2. Choose basic domain extents, check the distribution of cells with the chosen resolution. Optimize the core count per domain based on their factorization (``npex and npey``).  
 
@@ -30,17 +30,10 @@ To get maximum usage out of speedflyer, use for example the following number of 
 
 
 
----
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
-
-# Further Information
-
-
-
-## Dynamic Driver Generation with INIFOR
+# Dynamic Driver Generation with INIFOR
 
 PALM can be forced with COSMO-Data. PALM is shipped with a routine called INIFOR, which interpolates boundary conditions from hourly COSMO-DE data for the lateral and top boundary, furthermore, it creates an initial condition volume field for the domain. Also, geostrophic wind components are extracted from the COSMO pressure field, as well as a surface pressure value. 
 
@@ -48,14 +41,14 @@ With its orientation towards data available in Germany, INIFOR is intended to be
 
 
 
-### cosmo2inifor
+## cosmo2inifor
 
 cosmo2inifor is a bash script, that converts COSMO-1 Data to INIFOR-appropriate format. Two revisions exist, which support two different variable conventions:
 
 | Name              | Use with                                                     |
 | ----------------- | ------------------------------------------------------------ |
-| cosmo2inifor_revC | lafYYYYMMDDHH.nc files from ETH Server                       |
-| cosmo2inifor_revD | meteotest_....nc file (multiple files per hour), received for project at the ZHAW |
+| cosmo2inifor_revC | lafYYYYMMDDHH.nc files in swiss format                       |
+| cosmo2inifor_revD | specific typoe of file we dealt with at the ZHAW (MT)  	   |
 
 Should you encounter a COSMO-Output format that cannot be processed with one of the above routines, a specifically tailored one needs to be set up or can be derived from the above routines.
 
@@ -79,7 +72,7 @@ These routines make use of
 
 
 
-### INIFOR
+## INIFOR
 
 INIFOR will interpolate (bilinear, as of April 2020) boundary conditions from the COSMO data. It requires a soil.nc, hhl.nc and for each hour a -flow.nc and a -soil.nc file, which need to be available in a single location. It also requires a namelist containing information of the parent domain (the one that will be forced). It can look like the following:
 
@@ -101,8 +94,6 @@ inifor -p <path> -d <YYYYMMDDHH (in UTC)> -i <init-mode> -n <namelist> --input-p
 
 
 
-
-
 **Hints / Troubleshooting:**
 
 - Date format: YYYYMMDDHH. Start time stamp is used, it know how far to process from the end_time parameter in the namelist.
@@ -116,9 +107,8 @@ inifor -p <path> -d <YYYYMMDDHH (in UTC)> -i <init-mode> -n <namelist> --input-p
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
-## VAPOR Visualization
+# VAPOR Visualization
 
 VAPOR is a visualization tool for scientific 3D data. From VAPOR 3 and above, netCDF files can be imported easily, if they conform to the CF-1.7 standard. This requires to have an "axis"-attribute for each coordinate variable (e.g.``axis:X``for the ``x`` variable, and so forth for ``xu, y, yv, zu_3d, zw_3d, zs_3d``). This was missing until recently in PALM, this axis is now automatically added (from March 2020 onwards). Before, it could be added with ``ncatted -O -a axis,x,o,c,"X" <file>`` for example.
 
@@ -140,9 +130,8 @@ VAPOR works on the basis of vdc files. NetCDF files can be converted into vdc fi
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
-## PALM Simulation Lessons Learned
+# PALM Simulation Lessons Learned
 
 The following questions are written down here for a reason. They are important questions to ask yourself when simulating with PALM.
 
@@ -157,7 +146,7 @@ The following questions are written down here for a reason. They are important q
 
 
 
-### NCO
+# NCO
 ```bash
 # overwrite attribute grid_mapping in variable SOILTYP (if global, write global) by a c(haracter) entry
 ncatted -O -a grid_mapping,SOILTYP,o,c,'rotated_pole' soil.nc
@@ -198,7 +187,7 @@ rm in.00*
 
 
 
-### CDO
+# CDO
 
 **Regridding**
 
@@ -321,7 +310,7 @@ Example: get SW and LW in data from lafXX.nc files to put as boundary condition 
 
 
 
-### GDAL
+# GDAL
 
 **Fill empty values in a raster with values from another raster**
 
@@ -351,9 +340,9 @@ Example: Terrain data can be downloaded via the swisstopo website, but only as s
 6. To get a tiff out of the vrt-File, run `gdal_translate out.vrt out.tif`, and it should take a few moments to complete. If it is wished to change the resolution as well, one can provide the option `-tr 1 1` in the above command, which changes the target resolution to 1 meter in N and E directions.
 
 
-## QGIS Preprocessing Operations
+# QGIS Preprocessing Operations
 
-### Subsetting a Shape File
+## Subsetting a Shape File
 
 In order to select certain features of a shape file based on field values the "select by expression" operation in QGIS can be used. There are multiple ways to achieve the same thing, but one straight forward way is described below.
 
@@ -384,7 +373,7 @@ Another way would be as follows (see section [Resolved Forests](#Resolved Forest
 
 
 
-### Merge Raster Layers
+## Merge Raster Layers
 
 Some raster data, such as SRTM DHM or DHM or DOM data from the canton of Zurich, it is available as multiple tiles. It is often necessary to merge those tiles to one cohesive dataset in order to process it further.
 
@@ -417,7 +406,7 @@ This should fix your *numpy* installation within QGIS/OSGeo4W-Project.
 
 
 
-### Merge Vector Layers
+## Merge Vector Layers
 
 Vector layers can be merged into one file. Before performing this operation, make sure that they share the same feature types (lines, points or polygons).
 
@@ -445,7 +434,7 @@ Note: This operation can also be performed in batch mode (button on the bottom l
 
 
 
-### Field Calculator
+## Field Calculator
 
 With the field calculator, values of a field (e.g. `HEIGHT_TOP`) can be updated based on the values of other fields. This can for example be used when setting the values for the field ``RADIUS`` for specific street types and other operations. 
 
@@ -497,7 +486,7 @@ Here, it can be decided if a new field is to be generated or an existing field i
 
 
 
-### Buffer
+## Buffer
 
 With the buffer function in QGIS, point and line features can be blown up into polygonal structures. QGIS has an implemented algorithm that allows us to prescribe a radius for each feature as an attribute to the feature itself. There are a couple of alternatives to this operation, there is also a GDAL variant available, the same operation can also be done in *geopandas*, which is most probably preferrable when dealing with large data. QGIS seems to struggle when operations need to be performed on huge datasets.
 
@@ -531,7 +520,7 @@ It can be seen, that the radius is applied to both sides of the line. Hence, a t
 
 
 
-### Zonal Statistics
+## Zonal Statistics
 
 Zonal statistics is a powerful tool that can be leveraged to calculate some statistics of raster pixel values that lie within a designated vector polygon. This is especially useful if you know the positions of building footprints, but do not have their height. The same applies to trees, where you may know their position and width, but not their size. For this approach, a preprocessed difference raster between a LIDAR DTM and a LIDAR DOM is required. The following examples are illustrated using the example of Yverdon airfield.
 

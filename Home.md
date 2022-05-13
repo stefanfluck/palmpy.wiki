@@ -39,11 +39,17 @@ There are multiple componentes to this framework, namely
 
 The palmpy python package and the make_static script are tightly linked, as the make_static script will call palmpy functions during static file generation. Therefore, this documentation will mainly contain descriptions regarding these two components. The supporting bash scripts serve particular stand-alone purposes that are straightforward and do not require an indepth discussion.
 
-In [palmpy Functions](palmpy-Functions), each submodule of the in python importable palmpy module is described. Furthermore, conversion "dialects" or dictionaries are described in there. Have a look at [it here, how you create new conversion dictionaries](palmpy-Functions#Adding-New-Dialects). [test2layer](Geodata-for-palmpy##Topography-Data)
+In the section [palmpy Installation](palmpy-Installation) you can find information on how to get it up and running!
 
-Following that, the [make_static script](#PALM Static Driver Generation with palmpy) is described in detail. This includes outlining the [required data](#Possibilites and Required Data), the required steps to [preprocess this data](#Geodata Preprocessing), a detailed flowchart about the [inner workings of the script](#make_static Script) and the actual process of [operating the script with a namelist](#Namelist).
+In [palmpy Functions](palmpy-Functions), each submodule of the in python importable palmpy module is described. Furthermore, conversion "dialects" or dictionaries are described in there. Have a look at [it here, how you create new conversion dictionaries](palmpy-Functions#Adding-New-Dialects).
 
-The [Further Information](#Further Information) section acts as a knowledge base regarding various topics around PALM. As preparing a large-scale forcing of PALM with COSMO data may be difficult for new users, the section [Dynamic Driver Generation with INFOR](#Further Information) will provide guidance. Furthermore, information about [3D visualizations](#VAPOR Visualization), [lessons learned](#PALM Simulation Lessons Learned) about PALM and multiple useful [code snippets](#Useful Code Snippets) are also part of this section. Finally, guidance is given on how to perform certain geodata [preprocessing steps in QGIS](#QGIS Operations Examples).
+Following that, the [make_static script](make_static.py-Description) is described in detail. This includes a description of the applied paradigms and standards, what the [possibilities](make_static.py-Description#Possibilities) are with palmpy and how the actual script operates. 
+
+In the section [Geodata for palmpy](Geodata-for-palmpy), it is outlined how geodata needs to be processed for it to be compatible with palmpy. This is the most time consuming part of your work. Each type of input data is described, as well as all required features are compiled in a [quick reference table for quick access](Geodata-for-palmpy#Quick-Reference-Table).
+
+In [Create a static driver](Create-a-static-driver), the process how to create a static driver is described, including a description of the options available in the [Namelist](Create-a-static-driver#Namelist).
+
+The [Useful Information](Useful-Information) section acts as a knowledge base regarding various topics around PALM. As preparing a large-scale forcing of PALM with COSMO data may be difficult for new users, the section [Dynamic Driver Generation with INFOR](Useful-Information#Dynamic-Driver-Generation-with-INIFOR) will provide guidance. Furthermore, information about [3D visualizations](Useful-Information#VAPOR-Visualization), [lessons learned](Useful-Information#PALM-Simulation-Lessons-Learned) about PALM and multiple useful [code snippets](Useful-Information#NCO) are also part of this section. Finally, guidance is given on how to perform certain geodata [preprocessing steps in QGIS](Useful-Information#QGIS-Preprocessing-Operations).
 
 
 
