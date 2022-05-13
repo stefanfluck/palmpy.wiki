@@ -6,7 +6,7 @@
 Get in touch via fluf@zhaw.ch or [discussions](https://github.com/stefanfluck/palmpy/discussions), or raise issues with the code in the [Issues](https://github.com/stefanfluck/palmpy/issues).
 
 ## Quick Links
-[All necessary attributes in the shapefiles for palmpy](Geodata-for-palmpy#Quick-Reference-Table)  
+[Quick Reference Table for geodata: All necessary attributes in the shapefiles for palmpy](Geodata-for-palmpy#Quick-Reference-Table)  
 [Description of the Namelist parameters](Create-a-static-driver#Namelist)  
 [INIFOR operation](Useful-Information#inifor)
 
