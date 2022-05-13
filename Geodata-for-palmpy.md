@@ -3,11 +3,12 @@ Below, it will be outlined how the corresponding vector and raster data shall lo
 
 # Quick Reference Table
 
-Entries in brackets are optional or required for preprocessing steps in QGIS.
+Entries in brackets are optional and as such not required to be added in order for palmpy to work.
 
 | **Feature Type**            | **Format** | **Attribute  1** | **Attribute  2** | **Attribute  3** | **Attribute  4** | Attribute 5 |
 | --------------------------- | ---------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------- |
 | *Land Cover (Bodenbedeckung)* | Polygon    | `OBJEKTART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
+| *Rastered 3d Vegetation*    | Raster   | Top Height of tree in pixel |||||
 | *Single Trees*              | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
 | *Tree Lines*                | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
 | *Resolved Forests*          | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)            | (``OBJEKTART``) |
@@ -15,6 +16,8 @@ Entries in brackets are optional or required for preprocessing steps in QGIS.
 | *Paved Surfaces*            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
 | *Crop fields*               | Polygon    | `OBJEKTART`      | (`HEIGHT_TOP`)  | (`CROP`)         | (`ID`)           |             |
 | *Building Footprints*       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
+
+*Note: 3D Vegetation can either be supplied as shp (Tree lines, Resolved Forests or Single Trees) or tiff (Rastered 3D vegetation).
 
 
 
