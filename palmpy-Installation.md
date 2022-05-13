@@ -23,7 +23,7 @@ The palmpy python package consists of multiple submodules, which contain python 
 
 *TLDR: It is recommented to create a conda environment. Create a new env by issuing the following command:*  
 ``conda create -n palmpyenv -c conda-forge pandas geopandas numpy scipy matplotlib pillow netcdf4 gdal rasterio xarray``  
-*To run palmpy, activate the environment, execute the script with ``python make_static.py`` and a file request popup will let you select your [namelist.ini file](Create-a-static-driver#Namelist).
+*To run palmpy, activate the environment, execute the script with ``python make_static.py`` and a file request popup will let you select your [namelist.ini file](Create-a-static-driver#Namelist).*
 
 
 ### Python Environment
