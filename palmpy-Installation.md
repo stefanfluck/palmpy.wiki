@@ -10,16 +10,21 @@ The palmpy python package consists of multiple submodules, which contain python 
 
 
 
-*[palmpy.staticcreation.geodatatools](#geodatatools)* provides functions that can be used with resprect to handling geodata. This includes functions to clip data to specific extents, rasterize shapefiles and perform operations on shapefiles.
+[*palmpy.staticcreation.geodatatools*](palmpy-Functions#geodatatools) provides functions that can be used with resprect to handling geodata. This includes functions to clip data to specific extents, rasterize shapefiles and perform operations on shapefiles.
 
-[*palmpy.staticcreation.makestatictools*](#makestatictools) provides functions that are required to generate a static driver file. These code sections are called repeatedly, hence a modularization as functions was appropriate. It contains functions to perform consistency checks, load geodata, perform operations on datasets  and others, in total over 30 functions.
+[*palmpy.staticcreation.makestatictools*](palmpy-Functions#makestatictools) provides functions that are required to generate a static driver file. These code sections are called repeatedly, hence a modularization as functions was appropriate. It contains functions to perform consistency checks, load geodata, perform operations on datasets  and others, in total over 30 functions.
 
-[*palmpy.staticcreation.dictfolder.dialect*](#dictfolder.dialect) contains various files with dictionaries, that govern the mapping of source data classes to palm classes for vegetation, streets, pavements, water and others. Keeping them separates allows an extension of palmpy with an infinite set of possible mappings.
+[*palmpy.staticcreation.dictfolder.dialect*](palmpy-Functions#dictfolderdialect) contains various files with dictionaries, that govern the mapping of source data classes to palm classes for vegetation, streets, pavements, water and others. Keeping them separates allows an extension of palmpy with an infinite set of possible mappings.
 
 *palmpy.postprocessing.posttools* contains only one basic plotting function at the moment. Initially it was planned to include a whole set of plotting functions for PALM. However, a new plotting module was announced to be proposed by the PALM team that leverages python plotting functions, which is why this plan was abandoned. The new plotting mechanisms are not available though (as of May 2020), but their publication is imminent.
 
 
 ## Installation of palmpy
+
+*TLDR: It is recommented to create a conda environment. Create a new env by issuing the following command:*  
+``conda create -n palmpyenv -c conda-forge pandas geopandas numpy scipy matplotlib pillow netcdf4 gdal rasterio xarray``  
+*To run palmpy, activate the environment, execute the script with ``python make_static.py`` and a file request popup will let you select your [namelist.ini file](Create-a-static-driver#Namelist).
+
 
 ### Python Environment
 
@@ -47,13 +52,12 @@ It is strongly recommended to set up python with the conda package management ec
 
 Once a running conda environment (usually named ``base``, you can check it with entering ``conda env list`` into the Anaconda Prompt (in Windows) or your regular shell (in Linux)) is present. we set up a new environment that contains all necessary packages to run palmpy. Environment are an essential tool when it comes to software development and allows to "freeze" an environment to have defined package versions and dependencies for a particular project. After the following process, an environment "palm" (or however you name it) shall be present in the conda environment list.
 
-<div style="page-break-after: always; break-after: page;"></div>
 
-<img src="palmpy-documentation.assets\image-20200415113429165.png" alt="image-20200415113429165" style="zoom:80%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200415113429165.png" style="zoom:80%;" />
 
-<center><font size="-1">Different conda environments on a computer.</font></center>
+>Different conda environments on a computer.
 
-
+A one liner to install a new env and all necessary packages is: ``conda create -n palmpyenv -c conda-forge pandas geopandas numpy scipy matplotlib pillow netcdf4 gdal rasterio xarray`` (tested May 2022).
 
 Depending on your system, choose the appropriate .yml file from the ``env`` folder. Try to use the one with package version info first. This may not work on systems other than Windows 10 x86.
 

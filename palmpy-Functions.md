@@ -47,7 +47,7 @@ This function clips an orthoimage in geotiff format to the specified extents and
 
 - **``splitroadsshp(path, outpath, majroadlist, minroadlist, attrname = 'OBJEKTART')``**
 
-This function takes a shape file with street polygons and splits the file into major and minor street files based on the specified attributes and the definitions of major and minor roads (in [dictfolder.dialect](#dictfolder.dialect)).
+This function takes a shape file with street polygons and splits the file into major and minor street files based on the specified attributes and the definitions of major and minor roads (in [dictfolder.dialect](palmpy-Functions#dictfolderdialect)).
 
 Example usage:
 
@@ -277,7 +277,6 @@ This function creates a z coordinate for the static driver. Normally, this is no
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
 # *dictfolder.dialect*
 
@@ -337,8 +336,9 @@ This dictionary governs the assignment of soil type below certain PALM pavement 
 
 ## Adding New Dialects
 
-Currently, there are only two dialects included in palmpy, it is the ``tlm`` and a ``custom`` dialect. However, more dialects can be easily implemented by copying and renaming the ``tlm.py`` file and placing it into the ``dictfolder`` location in the palmpy package. To enable the usage of the new dialect, set the ``mapdialect`` namelist parameter to the name of the file, without the ``.py`` extension. To get the script to recognize your new dialect, look for the following section in the `make_static.py` script:
+Currently, there are only a few dialects included in palmpy, it is the ``tlm`` and a ``custom`` dialect. However, more dialects can be easily implemented by copying and renaming the ``custom.py`` file and placing it into the ``dictfolder`` location in the palmpy package. To enable the usage of the new dialect, set the ``mapdialect`` namelist parameter to the name of the file, without the ``.py`` extension. To get the script to recognize your new dialect, look for the following section in the `make_static.py` script:
 
+**NOTE:** Currently I would suggest to put your own translation dictionary into the custom.py file. If you have a solid dialect file, let me know and I can implement it into palmpy permanently. Any pull request with changes to dictionaries will be rejected.
 
 
 ````python
