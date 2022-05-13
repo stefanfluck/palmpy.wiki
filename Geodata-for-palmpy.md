@@ -118,16 +118,15 @@ This file shall contain land cover information including vegetation and water su
 
 If features are added manually, make sure the classification matches the mapping dictionary or assign a new class number that is also included as a new entry in the mapping dictionaries. A good practice is to give  manually defined classes an identifier starting with 100X or similar, so they can be clearly identified as individual changes to the dataset.
 
-This file (and the [crops](#Crops) dataset described further below) will decide, which pixels in the static driver will be classified as a `vegetation_type` and which ones as a `water_type`. Pixels that are not covered by a polygon in those datasets will be set to a bulk value that is to be set in the [namelist](Create-a-static-driver#Namelist). [Paved or sealed surfaces](#Paved or Sealed Surfaces) will be added on top of this information and overwrite any set `vegetation_type` or `water_type`.
+This file (and the [crops](#Crops) dataset described further below) will decide, which pixels in the static driver will be classified as a `vegetation_type` and which ones as a `water_type`. Pixels that are not covered by a polygon in those datasets will be set to a bulk value that is to be set in the [namelist](Create-a-static-driver#Namelist). [Paved or sealed surfaces](#Paved-or-Sealed-Surfaces) will be added on top of this information and overwrite any set `vegetation_type` or `water_type`.
 
 
 ## Paved or Sealed Surfaces
 
 *relevant namelist flag:* ``dopavedbb``
 
-<img src="palmpy-documentation.assets\image-20200520140942195.png" alt="image-20200520140942195" style="zoom: 50%;" />
-
-<center><font size="-1">Basic paved land cover around Zurich airport.</font></center>
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520140942195.png]]
+>Basic paved land cover around Zurich airport.
 
 - *Required feature type:* Polygon
 
@@ -139,15 +138,15 @@ This file (and the [crops](#Crops) dataset described further below) will decide,
 
 While there may be specific datasets available that contain the necessary information to construct the land cover regarding water surfaces (most obvious) or vegetation, there is hardly any dataset available that specifically contains paved and sealed surfaces (*Note: Personal experience by the author*). Based on the employed pavement surface classification in PALM, information about asphalt, concrete, sett, gravel, cobblestone and other surfaces of that kind need to be collected in this single file. As the source of this information is most definitely heterogeneous as well, specific guidance how to proceed cannot be given in this location. It is recommended to gather all information available that may relate to paved or sealed surfaces, convert them if necessary to a polygon shape file and merge all information into a single file.
 
-For example, working with swissTLM3D data, to get an initial pavement/sealed surface dataset, one could collect [streets](#Street Types (for Emission Modeling)), traffic areas ("Verkehrsareale") and railway lines (the underlying gravel respectively) information and [summarize](#Merge Vector Layers) it in a single file. Processing all those single datasets can be done applied with the [described operations in QGIS](#QGIS Operations Examples).
+For example, working with swissTLM3D data, to get an initial pavement/sealed surface dataset, one could collect [streets](#Street-Types-(for-Emission-Modeling)), traffic areas ("Verkehrsareale") and railway lines (the underlying gravel respectively) information and [summarize](Useful-Information#Merge-Vector-Layers) it in a single file. Processing all those single datasets can be done applied with the [described operations in QGIS](Useful-Information#QGIS-Operations-Examples).
 
 
 
 ## Buildings
 
-<img src="palmpy-documentation.assets\image-20200520162929288.png" alt="image-20200520162929288" style="zoom:50%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520162929288.png]]
 
-<center><font size="-1">Buildings footprints (orange) of the Zürich Zoo area, including the Masoala Halle, the Elephant Building in the north and the FIFA building in the south with various sport areas around it (green).</font></center>
+>Buildings footprints (orange) of the Zürich Zoo area, including the Masoala Halle, the Elephant Building in the north and the FIFA building in the south with various sport areas around it (green).
 
 - *Required feature type:* Polygon
 - *Required attributes:* ``ID``, ``HEIGHT_TOP``, ``HEIGHT_BOT``, ``BLDGTYP``
@@ -168,7 +167,7 @@ Possible workflow to forge a simple building footprint shapefile paired with LID
 1. get rid of obsolete data fields, as they may slow QGIS down significantly.
 2. Create new fields ``HEIGHT_TOP``, ``HEIGHT_BOT``, ``BLDGTYP`` and ``ID``, if not yet present.
 3. Assign a building type based on the building ID. If not available, assign bulk values.
-4. Perform [zonal statistics](#Zonal Statistics) to assign building heights to the features.
+4. Perform [zonal statistics](Useful-Information#Zonal-Statistics) to assign building heights to the features.
 5. Use the calculated median value as `HEIGHT_TOP` attribute.
 6. Check, if the performed classifications and rooftop heights are realistic.
 
@@ -176,7 +175,7 @@ Possible workflow to forge a simple building footprint shapefile paired with LID
 
 ## Resolved Vegetation
 
-Since May 2022, it is possible to supply resolved vegetation as a raster file. Refer to the ['Rastered Data'](#Rastered Data) section above.
+Since May 2022, it is possible to supply resolved vegetation as a raster file. Refer to the ['Rastered Data'](#Rastered-Data) section above.
 
 - *relevant namelist flag:* ``dolad``
 
@@ -184,33 +183,27 @@ In PALM, it is possible to resolve vegetation instead of just parameterizing it.
 
 The script know where to place vegetation based on polygons provided by one to three vegetation files. The script also collects the provided vegetation information and turns it into a leaf area density array based on the supplied field values for `HEIGHT_TOP` and `HEIGHT_BOT` and some shape parameters. Assuming the tree top view corresponds to the polygon information provided to the script, the tree is rastered and will be represented as follows:
 
-<img src="palmpy-documentation.assets/image-20200519102238680.png" alt="image-20200519102238680" style="zoom: 33%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519102238680.png]]
 
-<center><font size="-1">Illustration how a tree polygon is rastered. View from above and from the side.</font></center>
+>Illustration how a tree polygon is rastered. View from above and from the side.
 
 The leaf area density array will be filled between `HEIGHT_BOT` and `HEIGHT_TOP` based on the chosen LAI and two shape parameters [alpha and beta](https://en.wikipedia.org/wiki/Beta_distribution). The following figure provides an overview about possible tree shapes that can be constructed with alpha and beta. This figure can be called with the function call ``mst.showbetadistribution()`` with a loaded palmpy module.
 
 
 
-<img src="palmpy-documentation.assets/alphabeta.jpg" alt="alphabeta"  />
-
-<center><font size="-1">Resulting shapes for different alpha and beta values. A fractional tree height of 1 represents tree top, 0 the HEIGHT_BOT value, so the lower limit of the tree crown.</font></center>
-
-
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/alphabeta.jpg]]
+>Resulting shapes for different alpha and beta values. A fractional tree height of 1 represents tree top, 0 the HEIGHT_BOT value, so the lower limit of the tree crown.
 
 With that, it is possible to create a variety of tree crowns. Currently, only the leaf area density is used in a palm simulation. In the future, also the basal area density of a tree will be used in calculation. This feature is not yet implemented in the script.
 
 There is the possibility to provide resolved vegetation information with three files: one for resolved forest patches, one for tree lines and one for single trees. This approach emerged from the fact that forest patches are usually present as polygons, tree lines as line information and single trees as point information.  In order to be processed in the script, these all need to be transformed into polygon features, which requires different treatments of the different source features types. If desired, all information can be provided in a single file (leave the other path variables in the namelist blank). 
 
 
-
-<div style="page-break-after: always; break-after: page;"></div>
-
 ### Single Trees
 
-<img src="palmpy-documentation.assets/image-20200519114216100.png" alt="image-20200519114216100" style="zoom: 50%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519114216100.png]]
 
-<center><font size="-1">Single Trees at the lakefront in Yverdon.</font></center>
+>Single Trees at the lakefront in Yverdon.
 
 - *Required feature type:* Polygon
 
@@ -218,9 +211,9 @@ There is the possibility to provide resolved vegetation information with three f
 
 - *Optional/Planned attributes:* `RADIUS`, `LAI`
 
-Single trees are mostly available as point features in a shape file. We need to forge this into a polygon shape file. To that end, the function "[Buffer](#Buffer)" (german: Puffern) can be used, which creates a circular polygon around the point feature with a defined radius. The radius can be defined for each point feature individually, which is why I recommend to include a `RADIUS` attribute for each point. The radius can be set to a bulk value and changed individually at known locations, or the information can be copied from another field if available. 
+Single trees are mostly available as point features in a shape file. We need to forge this into a polygon shape file. To that end, the function "[Buffer](Useful-Information#Buffer)" (german: Puffern) can be used, which creates a circular polygon around the point feature with a defined radius. The radius can be defined for each point feature individually, which is why I recommend to include a `RADIUS` attribute for each point. The radius can be set to a bulk value and changed individually at known locations, or the information can be copied from another field if available. 
 
-The height of a single tree is represented by the fields `HEIGHT_TOP` and can also be set to a bulk value. Alternatively, if a LIDAR DTM and DOM is available, tree height can also be extracted by means of a [zonal statistics](#Zonal Statistics). The parameter `HEIGHT_BOT` represents the bottom limit of the tree crown. Between those values the crown / leaf area density array is constructed corresponding the shape parameters alpha and beta.
+The height of a single tree is represented by the fields `HEIGHT_TOP` and can also be set to a bulk value. Alternatively, if a LIDAR DTM and DOM is available, tree height can also be extracted by means of a [zonal statistics](Useful-Information#Zonal-Statistics). The parameter `HEIGHT_BOT` represents the bottom limit of the tree crown. Between those values the crown / leaf area density array is constructed corresponding the shape parameters alpha and beta.
 
 
 
@@ -231,18 +224,16 @@ Possible workflow coming from a point shape file:
 3. Puffer by `RADIUS`: creates polygon shape file
 4. Add new attributes `HEIGHT_TOP` and `HEIGHT_BOT`
 5. 1. assign bulk values and be done
-   2. perform [Zonal statistics](#Zonal Statistics) (requires LIDAR DTM minus DOM data (so trees heights are present))
+   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DOM data (so trees heights are present))
 6. Check if the performed actions make sense and are realistic.
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
-
 ### Tree Lines
 
-<img src="palmpy-documentation.assets/image-20200519115259406.png" alt="image-20200519115259406" style="zoom: 67%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519115259406.png]]
 
-<center><font size="-1">Tree lines and single trees around Yverdon airfield.</font></center>
+>Tree lines and single trees around Yverdon airfield.
 
 - *Required feature type:* Polygon
 
@@ -250,39 +241,37 @@ Possible workflow coming from a point shape file:
 
 - *Optional/Planned attributes:* `RADIUS`, `LAI`
 
-Tree lines are often available as line features in a shape file. We need to transform this into a polygon shape file. The same techniques as for single trees can be applied. Assign a `RADIUS` (if needed based on the ``OBJEKTART``, which could point to bushes, hedges or actual tree lines) to each line and [Buffer](#Buffer) it to get a Polygon shape file. Add `HEIGHT_TOP` and `HEIGHT_BOT` attributes as well, populate them with either bulk values based on ``OBJEKTART`` or perform [zonal statistics](#Zonal Statistics) again.
+Tree lines are often available as line features in a shape file. We need to transform this into a polygon shape file. The same techniques as for single trees can be applied. Assign a `RADIUS` (if needed based on the ``OBJEKTART``, which could point to bushes, hedges or actual tree lines) to each line and [Buffer](Useful-Information#Buffer) it to get a Polygon shape file. Add `HEIGHT_TOP` and `HEIGHT_BOT` attributes as well, populate them with either bulk values based on ``OBJEKTART`` or perform [zonal statistics](Useful-Information#Zonal-Statistics) again.
 
 
 
 Possible workflow from tree line shape file to a polygon shape file:
 
-1. create `RADIUS` attribute with bulk value based on the ``OBJEKTART`` with the [field calculator](#Field Calculator)
+1. create `RADIUS` attribute with bulk value based on the ``OBJEKTART`` with the [field calculator](Useful-Information#Field-Calculator)
 2. modify `RADIUS` where tree widths are either relevant, exceptionally large or small
 3. Puffer by `RADIUS`: creates polygon shape file
 4. Add new attributes `HEIGHT_TOP` and `HEIGHT_BOT`
 5. 1. assign bulk values and be done
-   2. perform [Zonal statistics](#Zonal Statistics) (requires LIDAR DTM minus DOM data (so trees heights are present))
+   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DOM data (so trees heights are present))
 6. Check if the performed actions make sense and are realistic.
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
 ### Resolved Forests
 
-<img src="palmpy-documentation.assets/image-20200519120612862.png" alt="image-20200519120612862" style="zoom: 50%;" />
-
-<center><font size="-1">A resolved forest with some visible tree lines and single trees north of the Yverdon airfield.</font></center>
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519120612862.png]]
+>A resolved forest with some visible tree lines and single trees north of the Yverdon airfield.
 
 - *Required feature type:* Polygon
 - *Required attributes:* `HEIGHT_TOP`,  `HEIGHT_BOT`,  `ID` 
 - *Optional/Planned attributes:* ``OBJEKTART``, ``LAI``
 
-Larger vegetation patches, such as forests or grass fields that are higher than one or multiple grid cells can be present as polygons in the source datasets. As they are already represented as polygons, there is no need for buffering or similar techniques. However, the information may be extracted from a dataset with more than just the required information. This can be done by copying the shape file and deleting the obsolete data, in order to only retain the relevant vegetation classes. For example, the swissTLM3D BB dataset contains three types of land cover classes that can be represented by resolved vegetation: Gebüschwald/Brush Land (`OBJEKTART` 6), Forest (``OBJEKTART`` 12) and interrupted forest (``OBJEKTART`` 13). This information can be [subset](#Subsetting a Shape File) into a new file. Again, ``HEIGHT_TOP`` and ``HEIGHT_BOT`` can be gotten by applying [zonal statistics](#Zonal Statistics) using a LIDAR DTM-DOM dataset.
+Larger vegetation patches, such as forests or grass fields that are higher than one or multiple grid cells can be present as polygons in the source datasets. As they are already represented as polygons, there is no need for buffering or similar techniques. However, the information may be extracted from a dataset with more than just the required information. This can be done by copying the shape file and deleting the obsolete data, in order to only retain the relevant vegetation classes. For example, the swissTLM3D BB dataset contains three types of land cover classes that can be represented by resolved vegetation: Gebüschwald/Brush Land (`OBJEKTART` 6), Forest (``OBJEKTART`` 12) and interrupted forest (``OBJEKTART`` 13). This information can be [subset](Useful-Information#Subsetting-a-Shape-File) into a new file. Again, ``HEIGHT_TOP`` and ``HEIGHT_BOT`` can be gotten by applying [zonal statistics](Useful-Information#Zonal-Statistics) using a LIDAR DTM-DOM dataset.
 
 Possible workflow from a swissTLM BB polygon shape file to a finished resolved forests shape file:
 
-1. Select Objects by expression ![image-20200520112932543](palmpy-documentation.assets\image-20200520112932543.png) (Ctrl+F3)
+1. Select Objects by expression [[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520112932543.png]] (Ctrl+F3)
 2. Create query for ``OBJEKTART != 6 AND OBJEKTART != 12 AND OBJEKTART !=13``. This selects all objects that are **not** vegetation.
 3. Delete the selected features.
 4. Add fields for ``HEIGHT_TOP`` and ``HEIGHT_BOT``
