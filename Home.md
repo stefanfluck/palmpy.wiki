@@ -1,14 +1,15 @@
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/drawing-1590586285799.svg]]
-
-# palmpy Framework V1.0 Documentation
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/drawing-1590586285799.svg" alt="image-20200520212714236" style="zoom: 150%;" />
+<br>
+<br>
+# palmpy Documentation
 
 **Author**: Stefan Fluck
-Get in touch via fluf@zhaw.ch or the issues.
+Get in touch via fluf@zhaw.ch or [discussions](https://github.com/stefanfluck/palmpy/discussions), or raise issues with the code in the [Issues](https://github.com/stefanfluck/palmpy/issues).
 
 ## Quick Links: 
 [All necessary attributes in the shapefiles for palmpy](Geodata-for-palmpy#Quick-Reference-Table)  
 [Description of the Namelist parameters](Create-a-static-driver#Namelist)
-
+[INIFOR operation](Useful-Information#inifor)
 
 ## Introduction 
 
