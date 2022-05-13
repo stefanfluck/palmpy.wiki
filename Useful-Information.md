@@ -10,9 +10,9 @@ When choosing the extents of the domains, keep in mind that the resulting number
 
 
 
-![image-20200423170812814](palmpy-documentation.assets/image-20200423170812814.png)
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200423170812814.png]]
 
-<center><font size="-1">With wrong nx and ny values, the multigrid solver cannot work correctly and may become unstable.</font></center>
+>With wrong nx and ny values, the multigrid solver cannot work correctly and may become unstable.
 
 
 
@@ -346,15 +346,15 @@ Example: Terrain data can be downloaded via the swisstopo website, but only as s
 
 In order to select certain features of a shape file based on field values the "select by expression" operation in QGIS can be used. There are multiple ways to achieve the same thing, but one straight forward way is described below.
 
-Open the attribute table and click on the "Select by Expression" button ![image-20200520112932543](palmpy-documentation.assets\image-20200520112932543.png) (Ctrl+F3). In the mask that opens, enter your expression in the form on the left. If you want to select by multiple expressions, separate them by ``OR`` (with `AND` the search will fail, as the `OBJEKTART` cannot equal two different values in the example).
+Open the attribute table and click on the "Select by Expression" button [[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520112932543.png]] (Ctrl+F3). In the mask that opens, enter your expression in the form on the left. If you want to select by multiple expressions, separate them by ``OR`` (with `AND` the search will fail, as the `OBJEKTART` cannot equal two different values in the example).
 
-![image-20200520210329398](palmpy-documentation.assets/image-20200520210329398.png)
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520210329398.png]]
 
 
 
 Once the desired features are selected, right click on the layer export the selected objects by selecting the following buttons. 
 
-<img src="palmpy-documentation.assets/image-20200520210604404.png" alt="image-20200520210604404" style="zoom: 67%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520210604404.png" alt="image-20200520210604404" style="zoom: 67%;" />
 
 
 
@@ -362,7 +362,7 @@ In the new mask, chose your export settings as desired and export your subset of
 
 
 
-Another way would be as follows (see section [Resolved Forests](#Resolved Forests)):
+Another way would be as follows (see section [Resolved Forests](Geodata-for-palmpy#Resolved-Forests)):
 
 1. Export the file as it is under a new name.
 2. Select Objects by expression 
@@ -379,13 +379,13 @@ Some raster data, such as SRTM DHM or DHM or DOM data from the canton of Zurich,
 
 This can be done with the following action:
 
-<img src="palmpy-documentation.assets/image-20200520212714236.png" alt="image-20200520212714236" style="zoom: 67%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520212714236.png" alt="image-20200520212714236" style="zoom: 67%;" />
 
 
 
 Then, the following mask pops up:
 
-![image-20200520212816447](palmpy-documentation.assets/image-20200520212816447.png)
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520212816447.png]]
 
 
 
@@ -412,13 +412,13 @@ Vector layers can be merged into one file. Before performing this operation, mak
 
 Vector layers can be merged by using the following operation in QGIS:
 
-<img src="palmpy-documentation.assets\image-20200520151248984.png" alt="image-20200520151248984" style="zoom:67%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520151248984.png" alt="image-20200520151248984" style="zoom:67%;" />
 
 
 
 This opens the following mask (example from QGIS 3.8):
 
-![image-20200520151607220](palmpy-documentation.assets\image-20200520151607220.png)
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520151607220.png]]
 
 Procedure:
 
@@ -440,13 +440,12 @@ With the field calculator, values of a field (e.g. `HEIGHT_TOP`) can be updated 
 
 In order to use this feature, click on the Field Calculator button in an open attribute table.
 
-![image-20200520202001823](palmpy-documentation.assets/image-20200520202001823.png)
-
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520202001823.png]]
 
 
 This opens the following mask (example from QGIS 3.4):
 
-![image-20200520152019502](palmpy-documentation.assets\image-20200520152019502.png)
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520152019502.png]]
 
 
 
@@ -456,7 +455,7 @@ Here, it can be decided if a new field is to be generated or an existing field i
 
 *Some Guidance / Examples from Practice:*
 
-- A possible mapping of swissTLM3D street ``OBJEKTART`` types to ``RADIUS`` might look as follows. The mapping is already written in the style that is required by the [field calculator](#Field Calculator).
+- A possible mapping of swissTLM3D street ``OBJEKTART`` types to ``RADIUS`` might look as follows. The mapping is already written in the style that is required by the [field calculator](#Field-Calculator).
 
   **IMPORTANT**: This mapping must serve as a starting point and must be checked before applying!
 
@@ -492,7 +491,7 @@ With the buffer function in QGIS, point and line features can be blown up into p
 
 The buffer function can be found here:
 
-<img src="palmpy-documentation.assets/image-20200520202640402.png" alt="image-20200520202640402" style="zoom:67%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520202640402.png" alt="image-20200520202640402" style="zoom:67%;" />
 
 
 
@@ -500,7 +499,7 @@ The buffer function can be found here:
 
 This opens the following mask (QGIS 3.4):
 
-<img src="palmpy-documentation.assets/image-20200520202603670.png" alt="image-20200520202603670" style="zoom:67%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520202603670.png" alt="image-20200520202603670" style="zoom:67%;" />
 
 
 
@@ -508,7 +507,7 @@ First, the desired dataset that is to be puffered needs to be selected. The ``RA
 
 This results in the following state:
 
-<img src="palmpy-documentation.assets/image-20200520203224604.png" alt="image-20200520203224604" style="zoom:50%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520203224604.png" alt="image-20200520203224604" style="zoom:50%;" />
 
 It can be seen, that the radius is applied to both sides of the line. Hence, a tree line that has a width of 10 meters requires a radius of 5 meters. The cap styles of the resulting polygon can be modified with the corresponding parameter in the mask. 
 
@@ -528,9 +527,9 @@ For the city of Yverdon and Zurich, there are digital terrain and surface models
 
 
 
-<img src="palmpy-documentation.assets/image-20200520211555925.png" alt="image-20200520211555925" style="zoom:50%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520211555925.png" alt="image-20200520211555925" style="zoom:50%;" />
 
-<center><font size="-1">DOM subtracted from the DTM. The brighter a pixel is, the higher it is. The extract shows the airfield of Yverdon with its tree rows.</font></center>
+>DOM subtracted from the DTM. The brighter a pixel is, the higher it is. The extract shows the airfield of Yverdon with its tree rows.
 
 In the above image, it is clearly visible that the trees are very high around the airfield of yverdon. The buildings, in contrast, are quite low and only appear in a dark grey. Black represents a 0 value.
 
@@ -538,22 +537,21 @@ For Yverdon, there is a dataset available that contains the positions of buildin
 
 
 
-<img src="palmpy-documentation.assets/image-20200520212051670.png" alt="image-20200520212051670" style="zoom:50%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520212051670.png" alt="image-20200520212051670" style="zoom:50%;" />
 
-<center><font size="-1">The DTM-DOM data with a building footprint overlay (red squares).</font></center>
+>The DTM-DOM data with a building footprint overlay (red squares).
 
 Now, it is possible to calculate the statistics for the pixel values that are enclosed by the overlaid polygons. This can be done with the "zonal statistics" algorithm, which is a raster analysis tool. However, in some QGIS versions (e.g. 3.4), this tool cannot be found by looking in the usual spot. It needs to be searched for in the "Toolbox" that can be made visible with Ctrl-Alt-T, if it is not already visible. In this toolbox, search for "zonal" or "Zonenstatistik".
 
 
 
-![image-20200520212456331](palmpy-documentation.assets/image-20200520212456331.png)
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520212456331.png]]
 
 
 
 This results in the following window:
 
-![image-20200520213529334](palmpy-documentation.assets/image-20200520213529334.png)
-
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520213529334.png]]
 
 
 On the left side, select your raster that shall be analyzed and the polygon layer that defines the zones. Select the statistics that shall be calculated within each zone based on the raster values. The resulting statistics will appear as new fields for each feature, prepended by the defined prefix (here `_`). It makes sense to compute the following statistics:
@@ -567,16 +565,14 @@ On the left side, select your raster that shall be analyzed and the polygon laye
 
 Start the algorithm with the corresponding button. Once it is finished, this will have added four new fields in the attribute table. 
 
-![image-20200520213838125](palmpy-documentation.assets/image-20200520213838125.png)
-
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520213838125.png]]
 
 
 It is visible, that the selected feature has a median height of 4.7 meters. One could now go ahead and set this value to as ``HEIGHT_TOP`` with the following method:
 
 
 
-![image-20200520214120796](palmpy-documentation.assets/image-20200520214120796.png)
-
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520214120796.png]]
 
 
 1. Activate layer editing mode
