@@ -1,4 +1,4 @@
 - [Home](https://github.com/stefanfluck/palmpy/wiki)
--[palmpy Functions](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions)
--[make_static.py Description](https://github.com/stefanfluck/palmpy/wiki/make_static.py-Description)
-    -[Geodata Shopping List](https://github.com/stefanfluck/palmpy/wiki/make_static.py-Description#geodata-shopping-list)
+- [palmpy Functions](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions)
+- [make_static.py Description](https://github.com/stefanfluck/palmpy/wiki/make_static.py-Description)
+    - [Geodata Shopping List](https://github.com/stefanfluck/palmpy/wiki/make_static.py-Description#geodata-shopping-list)
