@@ -10,14 +10,14 @@ Entries in brackets are optional and as such not required to be added in order f
 | *Satellite Image*           | Raster     |  RGB in 3 channels (standard, no mods needed) |||||
 | *Terrain DHM*               | Raster     |  Terrain height (`zt`) per pixel. |||||
 | *Land Cover (Bodenbedeckung, bb)* | Polygon    | `OBJEKTART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
+| *Paved Surfaces*            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
+| *Building Footprints*       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
 | *Rastered 3d Vegetation*    | Raster   | Top Height of tree in pixel |||||
 | *Single Trees*              | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
 | *Tree Lines*                | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)          | (`RADIUS`)  |
 | *Resolved Forests*          | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | (`LAI`)            | (``OBJEKTART``) |
 | *Streets*                   | Polygon    | `OBJEKTART`      | (`RADIUS`)       | (`STRASSENROUTE`) | (`STUFE`)        | (`BELAGSART`) |
-| *Paved Surfaces*            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
 | *Crop fields*               | Polygon    | `OBJEKTART`      | (`HEIGHT_TOP`)  | (`CROP`)         | (`ID`)           |             |
-| *Building Footprints*       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
 
 *Note: 3D Vegetation can either be supplied as shp (Tree lines, Resolved Forests or Single Trees) or tiff (Rastered 3D vegetation).
 
