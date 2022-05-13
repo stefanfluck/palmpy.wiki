@@ -7,7 +7,7 @@ Entries in brackets are optional and as such not required to be added in order f
 
 | **Feature Type**            | **Format** | **Attribute  1** | **Attribute  2** | **Attribute  3** | **Attribute  4** | Attribute 5 |
 | --------------------------- | ---------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------- |
-| *Satellite Image*           | Raster     |  RGB in 3 channels (standard, no mods needed) |||||
+| [*Satellite Image*](#Orthoimage)           | Raster     |  RGB in 3 channels (standard, no mods needed) |||||
 | *Terrain DHM*               | Raster     |  Terrain height (`zt`) per pixel. |||||
 | *Land Cover (Bodenbedeckung, bb)* | Polygon    | `OBJEKTART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
 | *Paved Surfaces*            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
