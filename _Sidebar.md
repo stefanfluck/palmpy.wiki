@@ -4,7 +4,7 @@
     - [geodatatools](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions#geodatatools)
     - [makestatictools](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions#makestatictools)
     - [dictfolder.dialect](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions#dictfolderdialect)
-        - [Add new Dialects] (https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions#adding-new-dialects)
+        - [Add new Dialects](https://github.com/stefanfluck/palmpy/wiki/palmpy-Functions#adding-new-dialects)
 - [make_static.py Description](https://github.com/stefanfluck/palmpy/wiki/make_static.py-Description)
     - [Applied Paradigms and Standards](https://github.com/stefanfluck/palmpy/wiki/make_static.py-Description#applied-paradigms-and-standards)
     - [Possibilities and Required Data](https://github.com/stefanfluck/palmpy/wiki/make_static.py-Description#possibilities-and-required-data)
