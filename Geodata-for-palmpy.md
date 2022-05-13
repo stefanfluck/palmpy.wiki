@@ -1,9 +1,7 @@
-## Geodata Preprocessing
-
 Below, it will be outlined how the corresponding vector and raster data shall look like to be able to be handled by the script. For each type of data a rough how-to procedure is given on how to perform certain operations in QGIS to reach the required state. It is assumed that a user with minor QGIS experience is able to follow the instructions perfectly fine. Note that the presented procedures are not the only way to achieve the desired outcome - other methods may include leveraging the powerful functions of the [geopandas](https://geopandas.org/) python library or any other GIS Software. It shall be ensured though that the end results fulfills the presented requirements for a usage in the script.
 
 
-#### Quick Reference Table
+# Quick Reference Table
 
 Entries in brackets are optional or required for preprocessing steps in QGIS.
 
@@ -23,7 +21,7 @@ Entries in brackets are optional or required for preprocessing steps in QGIS.
 *Information: PALM requires raster data in the static driver file. The script will convert any non-raster data to raster format. The reason for working with vector data for preprocessing is that it is much simpler to edit a vector file than raster data.*
 
 
-### A note on Coordinate Reference Systems (CRS)
+# A note on Coordinate Reference Systems (CRS)
 
 At this stage, an important note needs to be brought up regarding coordinate reference systems (CRS) and the impact they have on the whole static file generation process. While users with some familiarity with geodata will be comfortable with CRS, but to new users this could prove to be an obstacle in the learning process.
 
@@ -44,7 +42,7 @@ For Switzerland, source data from swisstopo are mostly available in either Switz
 
 
 
-### Rastered Data
+# Rastered Data
 
 The static generation script requires some data to be present in rastered form, i.e. as a geotiff. For the moment, the format needs to be **geotiff** (a .tif-File with a header containing geographical metadata) - other formats may be possible in the future. The following data can be supplied:
 
@@ -57,19 +55,19 @@ optional:
 
 
 
-#### Orthoimage
+## Orthoimage
 
 An orthoimage refers to a georeferenced image of the area in question. In the script, if an orthoimage is supplied, it is clipped to the domain extents and nest and proble locations will be plotted on it. For an example, refer to the following image.
 
-<img src="palmpy-documentation.assets/domainoverview.png" alt="orthoimage_example" style="zoom: 67%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/domainoverview.png]]
 
-<center><font size="-1">Plot of selected domain extents and probe locations on the clipped orthoimage.</font></center>
-
-
+>Plot of selected domain extents and probe locations on the clipped orthoimage.
 
 
 
-#### Topography Data
+
+
+## Topography Data
 
 - *relevant namelist flag:* ``doterrain`` 
 
@@ -77,22 +75,24 @@ Topography data is usually available in raster format. Notable examples are swis
 
 
 
-<img src="palmpy-documentation.assets/image-20200518222254688.png" alt="image-20200518222254688" style="zoom: 50%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200518222254688.png]]
 
-<center><font size="-1">An extract of Switzerland from the NASA SRTM DHM dataset.</font></center>
+>An extract of Switzerland from the NASA SRTM DHM dataset.
 
 
-#### Optional: Resolved Vegetation
+## Optional: Resolved Vegetation
 
 - *relevant namelist flag:* ``veg_format`` in ``settings`` section, ``veg_height_bot``
 
 From May 2022, it is possible to provide high resolution vegetation as raster into palmpy. For that, a digital surface model is needed that *only* contains tree height information. The tree crown bottom height is given by the parameter ``veg_height_bot``. In the city of Zurich, this height is usually 3 meters. 
 The path to the raster file is given in the ``paths`` section in the namelist, under ``veg_raster``. The alpha, beta and LAI values for each individual domain are taken from the parameters ``lai_forest``, ``a_forest``, ``b_forest``.
 
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/resolved_vegetation_dom.png]]
+> Example for rastered tree heights.
 
-<div style="page-break-after: always; break-after: page;"></div>
 
-### Vector Data - Shape Files
+
+# Vector Data - Shape Files
 
 While raster data requirements are straightforward, it gets more complicated with data in vector format. This is due to the manifold ways information can be included in a shapefile. There are different types of features (line, points, polygons) and the naming of fields (columns in an attribute table) are more or less up to the entity that produces the data (unproven claim by the author based on practical experience with multiple datasets).
 
@@ -102,17 +102,13 @@ In order for the workflow to work, the vector data supplied to the script needs 
 
 
 
-
-
-<div style="page-break-after: always; break-after: page;"></div>
-
-#### Land Cover (Bodenbedeckung)
+## Land Cover (Bodenbedeckung)
 
 - *relevant namelist flag:* ``dolandcover``
 
-<img src="palmpy-documentation.assets\image-20200520110159132.png" alt="image-20200520110159132" style="zoom: 67%;" />
+[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520110159132.png]]
 
-<center><font size="-1">Land Cover in the Glarner Sernftal from the swissTLM3D BB dataset, overlay with a satellite image. Note that not all surfaces are covered!</font></center>
+>Land Cover in the Glarner Sernftal from the swissTLM3D BB dataset, overlay with a satellite image. Note that not all surfaces are covered!
 
 - *Required feature type:* Polygon
 
@@ -122,13 +118,63 @@ This file shall contain land cover information including vegetation and water su
 
 If features are added manually, make sure the classification matches the mapping dictionary or assign a new class number that is also included as a new entry in the mapping dictionaries. A good practice is to give  manually defined classes an identifier starting with 100X or similar, so they can be clearly identified as individual changes to the dataset.
 
-This file (and the [crops](#Crops) dataset described further below) will decide, which pixels in the static driver will be classified as a `vegetation_type` and which ones as a `water_type`. Pixels that are not covered by a polygon in those datasets will be set to a bulk value that is to be set in the [namelist](#Namelist). [Paved or sealed surfaces](#Paved or Sealed Surfaces) will be added on top of this information and overwrite any set `vegetation_type` or `water_type`.
+This file (and the [crops](#Crops) dataset described further below) will decide, which pixels in the static driver will be classified as a `vegetation_type` and which ones as a `water_type`. Pixels that are not covered by a polygon in those datasets will be set to a bulk value that is to be set in the [namelist](Create-a-static-driver#Namelist). [Paved or sealed surfaces](#Paved or Sealed Surfaces) will be added on top of this information and overwrite any set `vegetation_type` or `water_type`.
+
+
+## Paved or Sealed Surfaces
+
+*relevant namelist flag:* ``dopavedbb``
+
+<img src="palmpy-documentation.assets\image-20200520140942195.png" alt="image-20200520140942195" style="zoom: 50%;" />
+
+<center><font size="-1">Basic paved land cover around Zurich airport.</font></center>
+
+- *Required feature type:* Polygon
+
+- *Required attributes:* ``BELAGSART``
+
+- *Optional/Planned attributes:* ``STUFE``, `OBJEKTART`, ``STRASSENROUTE``
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
+While there may be specific datasets available that contain the necessary information to construct the land cover regarding water surfaces (most obvious) or vegetation, there is hardly any dataset available that specifically contains paved and sealed surfaces (*Note: Personal experience by the author*). Based on the employed pavement surface classification in PALM, information about asphalt, concrete, sett, gravel, cobblestone and other surfaces of that kind need to be collected in this single file. As the source of this information is most definitely heterogeneous as well, specific guidance how to proceed cannot be given in this location. It is recommended to gather all information available that may relate to paved or sealed surfaces, convert them if necessary to a polygon shape file and merge all information into a single file.
 
-#### Resolved Vegetation
+For example, working with swissTLM3D data, to get an initial pavement/sealed surface dataset, one could collect [streets](#Street Types (for Emission Modeling)), traffic areas ("Verkehrsareale") and railway lines (the underlying gravel respectively) information and [summarize](#Merge Vector Layers) it in a single file. Processing all those single datasets can be done applied with the [described operations in QGIS](#QGIS Operations Examples).
+
+
+
+## Buildings
+
+<img src="palmpy-documentation.assets\image-20200520162929288.png" alt="image-20200520162929288" style="zoom:50%;" />
+
+<center><font size="-1">Buildings footprints (orange) of the Zürich Zoo area, including the Masoala Halle, the Elephant Building in the north and the FIFA building in the south with various sport areas around it (green).</font></center>
+
+- *Required feature type:* Polygon
+- *Required attributes:* ``ID``, ``HEIGHT_TOP``, ``HEIGHT_BOT``, ``BLDGTYP``
+- *Optional/Planned attributes:* 
+
+In order to perform urban climate simulations, the positions and heights of buildings is an important metric to include in a simulation. Therefore, we need to create a shape file that contains these two pieces of information. This mode of representation has a downside as well. Buildings with round roof shapes need to represented by multiple polygons, if the roof shape shall be represented in a realistic way. Looking at the Masoala Halle at the Zurich Zoo with is rounded shape, if it is represented with a single polygon as in the image above, the Masoala Halle will only be represented by its mean height in a simulation. For coarse resolutions, this approach is definitely fine. However, if resolutions approach 4 or 2 meters, complex roof shapes can be resolved and may influence the flow also in a different way than a flat roof would. This must be kept in mind when creating building information.
+
+The source information to create a building dataset may come in various forms. While for example the City of Zurich publicly shares a 2.5D shapefile, which contains all building footprints and building height information, for some other regions this will be more complicated. For example may information only be available as a dxf file or an stl file, from where new procedures for data preprocessing need to be found. Also there is a possibility for building information to be available in multipolygon format, which could be processed in ArcPro from ESRI, but not with open source tools. 
+
+Depending on the available source data, construct a building dataset containing information about its height, its lower limit in space, its type and an identification number. The lower limit is used to represent bridges or overhanging buildings in the dataset. The identification number will allow individual changes to buildings based on their identification numbers. A method for this is not implemented though.
+
+**Note**: Check the source, where the building height is measured from and compare it with the PALM definition of building height. As an example, PALM bulidings are put on top of the highest topo grid point in the building footprint pixels. That is quite opposite to e.g. the definition for building height in the Zurich LOD1 building dataset, where a the height represents the height of the building measured from the lowest intersection with topography, plus three meters to account for any underground stories. A possible workaround could be to do a zonal statistics for each building polygon to get min and max of the topography for each building. Then subtract the spread from the building height field. Also subtract three meters for the underground stories (not relevant in PALM simulation, at least right now).
+
+
+
+Possible workflow to forge a simple building footprint shapefile paired with LIDAR DTM-DOM data into a compliant buildings dataset:
+
+1. get rid of obsolete data fields, as they may slow QGIS down significantly.
+2. Create new fields ``HEIGHT_TOP``, ``HEIGHT_BOT``, ``BLDGTYP`` and ``ID``, if not yet present.
+3. Assign a building type based on the building ID. If not available, assign bulk values.
+4. Perform [zonal statistics](#Zonal Statistics) to assign building heights to the features.
+5. Use the calculated median value as `HEIGHT_TOP` attribute.
+6. Check, if the performed classifications and rooftop heights are realistic.
+
+
+
+## Resolved Vegetation
 
 Since May 2022, it is possible to supply resolved vegetation as a raster file. Refer to the ['Rastered Data'](#Rastered Data) section above.
 
@@ -160,7 +206,7 @@ There is the possibility to provide resolved vegetation information with three f
 
 <div style="page-break-after: always; break-after: page;"></div>
 
-##### Single Trees
+### Single Trees
 
 <img src="palmpy-documentation.assets/image-20200519114216100.png" alt="image-20200519114216100" style="zoom: 50%;" />
 
@@ -192,7 +238,7 @@ Possible workflow coming from a point shape file:
 
 <div style="page-break-after: always; break-after: page;"></div>
 
-##### Tree Lines
+### Tree Lines
 
 <img src="palmpy-documentation.assets/image-20200519115259406.png" alt="image-20200519115259406" style="zoom: 67%;" />
 
@@ -222,7 +268,7 @@ Possible workflow from tree line shape file to a polygon shape file:
 
 <div style="page-break-after: always; break-after: page;"></div>
 
-##### Resolved Forests
+### Resolved Forests
 
 <img src="palmpy-documentation.assets/image-20200519120612862.png" alt="image-20200519120612862" style="zoom: 50%;" />
 
@@ -248,7 +294,7 @@ Possible workflow from a swissTLM BB polygon shape file to a finished resolved f
 
 <div style="page-break-after: always; break-after: page;"></div>
 
-#### Street Types (for Emission Modeling)
+## Street Types (for Emission Modeling)
 
 - *relevant namelist flag:* ``dostreettypes``
 
@@ -277,38 +323,7 @@ Possible workflow from a swissTLM3D street shape file with line features to a fi
 5. If required, assign a field that allows to map a certain amount of traffic to the street type (e.g. classify an actual highway as a highway). The classification mapping is done by the dictionary in the [mapdicts-folder](#dictfolder).
 
 
-
-
-
-<div style="page-break-after: always; break-after: page;"></div>
-
-#### Paved or Sealed Surfaces
-
-*relevant namelist flag:* ``dopavedbb``
-
-<img src="palmpy-documentation.assets\image-20200520140942195.png" alt="image-20200520140942195" style="zoom: 50%;" />
-
-<center><font size="-1">Basic paved land cover around Zurich airport.</font></center>
-
-- *Required feature type:* Polygon
-
-- *Required attributes:* ``BELAGSART``
-
-- *Optional/Planned attributes:* ``STUFE``, `OBJEKTART`, ``STRASSENROUTE``
-
-
-
-While there may be specific datasets available that contain the necessary information to construct the land cover regarding water surfaces (most obvious) or vegetation, there is hardly any dataset available that specifically contains paved and sealed surfaces (*Note: Personal experience by the author*). Based on the employed pavement surface classification in PALM, information about asphalt, concrete, sett, gravel, cobblestone and other surfaces of that kind need to be collected in this single file. As the source of this information is most definitely heterogeneous as well, specific guidance how to proceed cannot be given in this location. It is recommended to gather all information available that may relate to paved or sealed surfaces, convert them if necessary to a polygon shape file and merge all information into a single file.
-
-For example, working with swissTLM3D data, to get an initial pavement/sealed surface dataset, one could collect [streets](#Street Types (for Emission Modeling)), traffic areas ("Verkehrsareale") and railway lines (the underlying gravel respectively) information and [summarize](#Merge Vector Layers) it in a single file. Processing all those single datasets can be done applied with the [described operations in QGIS](#QGIS Operations Examples).
-
-
-
-
-
-<div style="page-break-after: always; break-after: page;"></div>
-
-#### Crops
+## Crops
 
 *relevant namelist flag:* ``docropfields``
 
@@ -341,33 +356,4 @@ As mentioned, the following table gives some hints how potential fields could be
 
 
 
-<div style="page-break-after: always; break-after: page;"></div>
 
-#### Buildings
-
-<img src="palmpy-documentation.assets\image-20200520162929288.png" alt="image-20200520162929288" style="zoom:50%;" />
-
-<center><font size="-1">Buildings footprints (orange) of the Zürich Zoo area, including the Masoala Halle, the Elephant Building in the north and the FIFA building in the south with various sport areas around it (green).</font></center>
-
-- *Required feature type:* Polygon
-- *Required attributes:* ``ID``, ``HEIGHT_TOP``, ``HEIGHT_BOT``, ``BLDGTYP``
-- *Optional/Planned attributes:* 
-
-In order to perform urban climate simulations, the positions and heights of buildings is an important metric to include in a simulation. Therefore, we need to create a shape file that contains these two pieces of information. This mode of representation has a downside as well. Buildings with round roof shapes need to represented by multiple polygons, if the roof shape shall be represented in a realistic way. Looking at the Masoala Halle at the Zurich Zoo with is rounded shape, if it is represented with a single polygon as in the image above, the Masoala Halle will only be represented by its mean height in a simulation. For coarse resolutions, this approach is definitely fine. However, if resolutions approach 4 or 2 meters, complex roof shapes can be resolved and may influence the flow also in a different way than a flat roof would. This must be kept in mind when creating building information.
-
-The source information to create a building dataset may come in various forms. While for example the City of Zurich publicly shares a 2.5D shapefile, which contains all building footprints and building height information, for some other regions this will be more complicated. For example may information only be available as a dxf file or an stl file, from where new procedures for data preprocessing need to be found. Also there is a possibility for building information to be available in multipolygon format, which could be processed in ArcPro from ESRI, but not with open source tools. 
-
-Depending on the available source data, construct a building dataset containing information about its height, its lower limit in space, its type and an identification number. The lower limit is used to represent bridges or overhanging buildings in the dataset. The identification number will allow individual changes to buildings based on their identification numbers. A method for this is not implemented though.
-
-**Note**: Check the source, where the building height is measured from and compare it with the PALM definition of building height. As an example, PALM bulidings are put on top of the highest topo grid point in the building footprint pixels. That is quite opposite to e.g. the definition for building height in the Zurich LOD1 building dataset, where a the height represents the height of the building measured from the lowest intersection with topography, plus three meters to account for any underground stories. A possible workaround could be to do a zonal statistics for each building polygon to get min and max of the topography for each building. Then subtract the spread from the building height field. Also subtract three meters for the underground stories (not relevant in PALM simulation, at least right now).
-
-
-
-Possible workflow to forge a simple building footprint shapefile paired with LIDAR DTM-DOM data into a compliant buildings dataset:
-
-1. get rid of obsolete data fields, as they may slow QGIS down significantly.
-2. Create new fields ``HEIGHT_TOP``, ``HEIGHT_BOT``, ``BLDGTYP`` and ``ID``, if not yet present.
-3. Assign a building type based on the building ID. If not available, assign bulk values.
-4. Perform [zonal statistics](#Zonal Statistics) to assign building heights to the features.
-5. Use the calculated median value as `HEIGHT_TOP` attribute.
-6. Check, if the performed classifications and rooftop heights are realistic.
