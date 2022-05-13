@@ -1,5 +1,3 @@
-# palmpy Description and Installation
-
 The palmpy python package consists of multiple submodules, which contain python functions dedicated to one specific type of tasks to be performed regarding PALM static file generation and beyond. These submodules and their corresponding nesting are:
 
 
@@ -37,8 +35,9 @@ In order for palmpy to operate, you need (most of) the following packages:
 |       pillow |               7.0.0               |
 |      netcdf4 |               1.4.2               |
 |         gdal |               3.0.2               |
-|      (pynco) |              (1.0.0)              |
+|       xarray |              0.20.1               |
 |     rasterio |               1.1.0               |
+|      (pynco) |              (1.0.0)              |
 |     (pandas) |               1.0.3               |
 |  (geopandas) |               0.6.1               |
 
