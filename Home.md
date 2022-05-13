@@ -11,6 +11,10 @@ Get in touch via fluf@zhaw.ch or [discussions](https://github.com/stefanfluck/pa
 [Description of the Namelist parameters](Create-a-static-driver#Namelist)  
 [INIFOR operation](Useful-Information#inifor)
 
+##TL;DR
+To generate a static driver with palmpy, you first need to compile the necessary geodata. What is needed can be found the [Quick Reference Table](Geodata-for-palmpy#Quick-Reference-Table). palmpy is operated with a special namelist, where you set if your static driver shall include terrain, buildings, 3d vegetation etc, and you say how large, it's resolution and where the domain shall be. To run palmpy, just install the required packages and run ``python make_static.py``, select the namelist in the popup window, and it will generate a static driver for you, including parameters you can copy into your PALM p3d file.
+
+
 ## Introduction 
 
 Welcome to palmpy! This useful collection of code will help you create static files for your PALM simulation. The code collection and this documentation assists you in the following tasks:
