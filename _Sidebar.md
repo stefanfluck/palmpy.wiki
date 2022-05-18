@@ -26,3 +26,4 @@
     - [CDO](Useful-Information#cdo)
     - [GDAL](Useful-Information#gdal)
     - [QGIS](Useful-Information#qgis-preprocessing-operations)
+    - [PALM Output Postprocessing](Useful-Information#palm-output-data-post-processing)
