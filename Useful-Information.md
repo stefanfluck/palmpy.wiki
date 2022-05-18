@@ -602,6 +602,16 @@ A thorough test of the heights of the buildings, trees or forests in the area of
 # PALM Output data post-processing
 In this section, some general hints and code snippets are laid out, which can be used for postprocessing of PALM results. 
 
+## ncview on Linux and Windows
+Initially, results of a simulation can easily be visualized with `ncview`, which runs on Linux. If you have data on a Windows machine, there are multiple ways to inspect netCDF results, some are more and some are less tedious. Personally, I have WSL2 installed on my Windows machines. WSL2 is a Windows subsystem for Linux, which is natively supported by windows and lets you run a linux virtual machine on your Windows PC. Find installation instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install). When setting up WSL, you can select your individual linux distro, e.g. Ubuntu. There, you can simply install `ncview` how you normally would. I use it through the terminal program [`MobaXTerm`](https://mobaxterm.mobatek.net/), which takes care of X-server window forwarding for you. WSL in combination with `MobaXTerm` is a great way to have a Linux environment available to you on a Windows machine.
+
+
+
+
+
+
+
+
 
 
 
