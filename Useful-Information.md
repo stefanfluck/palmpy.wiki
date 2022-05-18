@@ -596,3 +596,13 @@ HEIGHT_TOP = _max - ( 0.15 * _max )
 
 
 A thorough test of the heights of the buildings, trees or forests in the area of interest is still required and explicitly recommended.
+
+
+
+# PALM Output data post-processing
+In this section, some general hints and code snippets are laid out, which can be used for postprocessing of PALM results. 
+
+
+
+
+
