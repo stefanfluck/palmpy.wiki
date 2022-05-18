@@ -641,13 +641,65 @@ endtime = '2019-06-26 04:00'
 ds = ds.sel(time=slice(starttime, endtime))
 ```
 
+For plotting, you can then e.g. just create an ugly plot straight out of xarray:
+
+```python
+ds['bio_pet*_xy'].sel(time=selected_time).squeeze().plot() #squeeze gets rid of unnecessary dimensions
+```
+
+or you could do something more nice and do a contourf plot with `matplotlib`, e.g. with:
+
+```python
+# data
+selected_time = '2019-06-27 04:00'
+pet = dsds['bio_pet*_xy'].sel(time=selected_time).squeeze()
+
+# make the plot
+fig = plt.figure(figsize=(21/2.54,14.8/2.54))    #define the plot size in cm
+ax = fig.add_axes([0.01, 0.175, 0.98, 0.75])     #add axes for the plot itself
+ax.set_aspect('equal')                           #make x and y the same "size", so it's geometrically accurate
+
+petscale = np.array([18,23,29,35,41])
+
+datestring = selected_time[:-6]
+timestring = selected_time[-5:]
+
+petplot = pet.interpolate_na(dim='x').plot.contourf(ax = ax, levels=petscale, cmap='jet', add_colorbar=False, extend='both')  
+ax.set_xticks([]) # don't set ticks for beauty reasons
+ax.set_yticks([])
+ax.set_ylabel('') #also no labels, as in a city you can navigate anyway mostly
+ax.set_xlabel('')
+ax.set_title("PET on the "+datestring[8:10]+'.'+datestring[5:7]+'.'+datestring[0:4]+' at '+timestring, loc='center')
+
+# make a colorbar
+ax2 = fig.add_axes([0.2,0.12,0.6,0.02])
+cob = fig.colorbar(petplot, cax=ax2, label='PET [°C]', ticks=petscale, orientation='horizontal')
+for label in cob.ax.xaxis.get_ticklabels()[1::2]:    #disable every second label for space reasons
+    label.set_visible(False)
 
 
+# plot geodata over it
+import geopandas as gpd
+trees = gpd.read_file('path to file', bbox=(4 coordinates here of bounding box, see gpd docs))
+trees.plot(ax=ax, edgecolor='Green', facecolor="none", linewidth=0.5, alpha = 1, zorder=98)
 
+#finish plot
+ax.set_ylim([origin[1], origin[1]+(ds.y.max() - ds.y.min())])
+ax.set_xlim([origin[0], origin[0]+(ds.x.max() - ds.x.min())])
+plt.tight_layout()
+```
 
+The same structure works also for wind pictures etc. If you have `u` and `v` data in your results, you can plot quivers on top of your image. Just add a line after plotting your `ds['wind magnitude variable']`, e.g with:
 
+```python
+quiver_density = 10 #plots a quiver only every 10th grid point - you need to thin it out, otherwise you only have arrows. the scale factor below also influences the arrow size.
+ax.quiver(u.x.values[1::quiver_density], #x coords
+          u.y.values[1::quiver_density], #y coords
+          u.values[1::quivdens,1::quivdens], #u component on x-y coords
+          v.values[1::quivdens,1::quivdens], #v component on x-y coords
+          scale=20)
+```
 
-
-
+Double check that the quiver makes sense (as always though, check what you plot).
 
 
