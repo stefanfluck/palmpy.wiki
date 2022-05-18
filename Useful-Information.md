@@ -605,6 +605,41 @@ In this section, some general hints and code snippets are laid out, which can be
 ## ncview on Linux and Windows
 Initially, results of a simulation can easily be visualized with `ncview`, which runs on Linux. If you have data on a Windows machine, there are multiple ways to inspect netCDF results, some are more and some are less tedious. Personally, I have WSL2 installed on my Windows machines. WSL2 is a Windows subsystem for Linux, which is natively supported by windows and lets you run a linux virtual machine on your Windows PC. Find installation instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install). When setting up WSL, you can select your individual linux distro, e.g. Ubuntu. There, you can simply install `ncview` how you normally would. I use it through the terminal program [`MobaXTerm`](https://mobaxterm.mobatek.net/), which takes care of X-server window forwarding for you. WSL in combination with `MobaXTerm` is a great way to have a Linux environment available to you on a Windows machine.
 
+## Postprocessing in Python
+You can use Python to create beautiful representations of your PALM results. Here are a few hints that will help you produce some nice colorful fluid dynamic plots.
+
+There are many ways how to plot your netcdf results in python. One simple way is with the package `xarray`, which can open netcdf dataset, keep all attributes, slice datasets and already provides some plotting tools. 
+
+You can e.g. open a dataset with:
+
+```python
+import xarray as xr
+ds = xr.open_dataset(r'C:\Path\to\file.nc').squeeze()
+```
+
+Before I do anything with the data, I perform some modifications on the dataset coordinates. The x and y coordinates are referencing the domain origin, which starts at 0. However, when I want to plot the area around certain coordinates, I would want to specify the coordinates directly and explicitly. The same with the time: The ds.time starts at 0 in the output. The origin info is all included in your static driver, where you can get the data from.
+
+```python
+static = xr.open_dataset(r'C:\Path\to\file.nc')
+origin = (static.origin_x, static.origin_y)
+time_origin = np.datetime64(static.origin_time[:-4]) #turn the string excl. the timezone info to a datetime object
+time_origin = time_origin + np.timedelta64(2, 'h') #take care of timedelta to UTC - here 2 for UTC+2, you could parse that from the attributes as well
+ds['time'] = ds.time + time_origin 
+```
+
+Now, the time reflects real timestamps. If you now want to select a certain time stamp, or even slice it, you can do that with:
+
+```python
+selected_time = '2019-06-25 22:00'
+ds = ds.sel(time=selected_time)
+
+
+#or do a slice: 
+
+starttime = '2019-06-25 22:00'
+endtime = '2019-06-26 04:00'
+ds = ds.sel(time=slice(starttime, endtime))
+```
 
 
 
