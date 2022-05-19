@@ -9,7 +9,7 @@ In the process of designing this workflow, it was found that is required to deci
 
 
 
-# Possibilities and Required Data
+# Features of palmpy
 
 With this script, it is possible to create a PALM static driver file with most, but not all, supported variables (as of April 2020). Which variables can be included in a static driver file can be seen in the [official PALM documentation](http://palm.muk.uni-hannover.de/trac/wiki/doc/app/iofiles/pids/static). 
 
