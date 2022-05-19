@@ -27,6 +27,32 @@ For more details to each file, click on the file topic and see, which namelist e
 *Information: PALM requires raster data in the static driver file. The script will convert any non-raster data to raster format. The reason for working with vector data for preprocessing is that it is much simpler to edit a vector file than raster data.*
 
 
+# Geodata Shopping List
+
+This section outlines which data must be gathered in order to be able to perform the steps outlined in this documentation and to use the present code to its full potential. This will be presented on a per-variable basis.
+
+
+
+| Variable             | Required Information and Format                              | Example Datasets                           |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------ |
+| ``zt``               | DHM in **raster** format (geotiff, ascii) and sufficient resolution | swissALTI3D, NASA SRTM                     |
+| ``vegetation_type``  | land cover dataset including natural surface types, **vector** format | swissTLM3D                                 |
+| ``water_type``       | land cover dataset including water surface types, **vector** format | swissTLM3D                                 |
+| ``pavement_type``    | dataset including pavement areas, or individual files for streets, railway lines, train stations, airfields, etc., with an indication of its surface type, **vector** format | swissTLM3D, OpenStreetMap                  |
+| ``soil_type``        | information about soil types, **vector** format              | ?                                          |
+| ``surface_fraction`` | computed from vegetation, water and pavement datasets (either 0 or 1 currently possible in PALM) | -                                          |
+| ``lad``              | Single Trees, Tree Rows or Forest Information, including their height, width and shape/tree type. If these are missing, they can be possibly extracted from other datasets, **vector** (or raster) format | swissTLM3D, DHM, DTM                       |
+| `tree_id`            | Tree-ID is often included in the above mentioned datasets    |                                            |
+| `buildings_2d`       | building footprints or 2.5D/LOD1 datasets. If not available, building heights could be extracted form other datasets., **vector** format | swissBUILDINGS3D,  DOM, DTM, OpenStreetMap |
+| `buildings_3d`       | see ``buildings_2d``, additionally the lower height of bridges, **vector** format | see above                                  |
+| `vegetation_pars`    | Any further available information                            |                                            |
+| `building_pars`      | Any further available information                            |                                            |
+| `albedo_pars`        | Any further available information                            |                                            |
+| orthoimage           | Ortho-referenced satellite imagery, **raster** format        | swissimage                                 |
+
+*If any of the above vector datasets is not available in vector format, the make_static script may be adapted to incorporate this fact (Hint: change rasterandcuttlm() to cutalti(), which lacks the rasterization step)*
+
+
 # A note on Coordinate Reference Systems (CRS)
 
 At this stage, an important note needs to be brought up regarding coordinate reference systems (CRS) and the impact they have on the whole static file generation process. While users with some familiarity with geodata will be comfortable with CRS, but to new users this could prove to be an obstacle in the learning process.
