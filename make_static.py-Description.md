@@ -76,7 +76,7 @@ From the start to node A, the script reads the namelist, saves the provided info
 <img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-3.png" width="600">
 <img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-4.png" width="600">
 <img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-5.png" width="600">
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-_v2.png" width="600">
+<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-6_v2.png" width="600">
 
 
 
