@@ -12,7 +12,7 @@
         - [Static File Generation](make_static.py-Description#static-file-generation)
 - [Geodata for palmpy](Geodata-for-palmpy)
     - [Quick Reference Table](Geodata-for-palmpy#quick-reference-table)
-    - [Geodata Shopping List](make_static.py-Description#geodata-shopping-list)
+    - [Geodata Shopping List](Geodata-for-palmpy#geodata-shopping-list)
     - [Rastered Data (tif): Satellite Image, Terrain, 3D Vegetation](Geodata-for-palmpy#rastered-data)
     - [Vector Data (shp): Land use, paved surfaces, buildings, 3d vegetation, streets types](Geodata-for-palmpy#vector-data---shape-files)
 - [Create a static driver](Create-a-static-driver)
