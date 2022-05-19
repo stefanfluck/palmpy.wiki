@@ -7,7 +7,7 @@
         - [Add new Dialects](palmpy-Functions#adding-new-dialects)
 - [make_static.py Description](make_static.py-Description)
     - [Applied Paradigms and Standards](make_static.py-Description#applied-paradigms-and-standards)
-    - [Possibilities and Required Data](make_static.py-Description#possibilities-and-required-data)
+    - [Features of palmpy](make_static.py-Description#features-of-palmpy)
         - [Possibilities](make_static.py-Description#possibilities)
         - [Static File Generation](make_static.py-Description#static-file-generation)
 - [Geodata for palmpy](Geodata-for-palmpy)
