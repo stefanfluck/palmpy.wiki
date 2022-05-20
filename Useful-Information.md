@@ -149,7 +149,9 @@ The following questions are written down here for a reason. They are important q
 # NCO
 ```bash
 # overwrite attribute grid_mapping in variable SOILTYP (if global, write global) by a c(haracter) entry
-ncatted -O -a grid_mapping,SOILTYP,o,c,'rotated_pole' soil.nc
+ncatted -O -a grid_mapping,SOILTYP,o,c,'rotated_pole' soil.nc #to change grid mapping attribute in var SOILTYP to rotated_pole
+ncatted -O -a origin_time,global,o,c,'2019-06-25 12:00:00 +02' example_static #to change origin_time attribute manually
+
 
 #cut a file according to those dimensions given
 ncea -d y_1,-0.5,0.5 -d x_1,-1.0,0.0 filein fileout
@@ -161,7 +163,7 @@ ncap2 -O -s ‘time=time+39600’ <in> <out>
 ncks -A -v <var> <static-file> <3d_output_file>
 
 # add an attribute to a variable
-ncatted -O -a <attname>,<var>,<mode mostly o>,<dtype (c for char)>,"<attribute>" <file>
+ncatted -O -a <attname>,<var>,<mode mostly o>,<dtype (c for char)>,"<value>" <file>
 
 # concatenate output files to one large file (only works without errors if equal variables are present)
 ncrcat -v var1,var2,var3 inputfiles outputfiles
