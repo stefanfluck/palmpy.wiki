@@ -27,3 +27,4 @@
     - [GDAL](Useful-Information#gdal)
     - [QGIS](Useful-Information#qgis-preprocessing-operations)
     - [PALM Output Postprocessing](Useful-Information#palm-output-data-post-processing)
+- [FAQ and Troubleshooting](faq-and-troubleshooting)
