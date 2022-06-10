@@ -55,7 +55,7 @@ This section outlines which data must be gathered in order to be able to perform
 
 # A note on Coordinate Reference Systems (CRS)
 
-*TLDR*: Transform all your geodata into a single conformal CRS before proceeding to create a static driver from it. Choose a CRS with an EPSG Code (e.g. for Switzerland, LV95 is EPSG code 2056, LV03 is 21781.
+**TLDR**: Transform all your geodata into a single conformal CRS before proceeding to create a static driver from it. Choose a CRS with an EPSG Code (e.g. for Switzerland, LV95 is EPSG code 2056, LV03 is 21781.
 
 
 At this stage, an important note needs to be brought up regarding coordinate reference systems (CRS) and the impact they have on the whole static file generation process. While users with some familiarity with geodata will be comfortable with CRS, but to new users this could prove to be an obstacle in the learning process.
