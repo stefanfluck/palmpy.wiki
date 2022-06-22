@@ -704,4 +704,14 @@ ax.quiver(u.x.values[1::quiver_density], #x coords
 
 Double check that the quiver makes sense (as always though, check what you plot).
 
+## Create a gif
+
+You can create a gif of your results. For that, save your plots (iterate over the time variable for instance) with an increasing number in the filename (use `str(iterating_variable).zfill(2)` for example, so index 3 becomes 03 in the file name and the order is correct in the end in the gif). 
+In Linux, you can use the `imagemagick` library, and in there the `convert` method. Assuming your files are called `image_01.png`, `image_02.png` etc, you can create a gif with the following code snippet:
+
+```unix
+convert -resize 50% -delay 100 -loop 0 image_*.png testgif.gif
+```
+Use the `resize`tag to avoid creating huge files, the `delay` option specifies the speed of the gif (100 * 10ms = 1s here). `loop` should define the looping characteristics of the gif, but I don't really get how it works.
+
 
