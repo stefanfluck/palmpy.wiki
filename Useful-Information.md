@@ -697,8 +697,8 @@ The same structure works also for wind pictures etc. If you have `u` and `v` dat
 quiver_density = 10 #plots a quiver only every 10th grid point - you need to thin it out, otherwise you only have arrows. the scale factor below also influences the arrow size.
 ax.quiver(u.x.values[1::quiver_density], #x coords
           u.y.values[1::quiver_density], #y coords
-          u.values[1::quivdens,1::quivdens], #u component on x-y coords
-          v.values[1::quivdens,1::quivdens], #v component on x-y coords
+          u.values[1::quiver_density,1::quiver_density], #u component on x-y coords
+          v.values[1::quiver_density,1::quiver_density], #v component on x-y coords
           scale=20)
 ```
 
