@@ -49,6 +49,7 @@ cosmo2inifor is a bash script, that converts COSMO-1 Data to INIFOR-appropriate 
 | ----------------- | ------------------------------------------------------------ |
 | cosmo2inifor_revC | lafYYYYMMDDHH.nc files in swiss format                       |
 | cosmo2inifor_revD | specific typoe of file we dealt with at the ZHAW (MT)  	   |
+| cosmo2inifor_revE | basically `revC`, but at some point a `HEIGHT` coord was introduced i.s.o HHL. |
 
 Should you encounter a COSMO-Output format that cannot be processed with one of the above routines, a specifically tailored one needs to be set up or can be derived from the above routines.
 
