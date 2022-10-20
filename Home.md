@@ -4,7 +4,7 @@
 <br/>
 
 **Author**: Stefan Fluck  
-Get in touch via fluf@zhaw.ch or [discussions](https://github.com/stefanfluck/palmpy/discussions), or raise issues with the code in the [Issues](https://github.com/stefanfluck/palmpy/issues).
+Get in touch via [discussions](https://github.com/stefanfluck/palmpy/discussions), or raise issues with the code in the [Issues](https://github.com/stefanfluck/palmpy/issues).
 
 ## Quick Links
 [Quick Reference Table for geodata: All necessary attributes in the shapefiles for palmpy](Geodata-for-palmpy#Quick-Reference-Table)  
