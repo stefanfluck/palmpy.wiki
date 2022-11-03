@@ -9,7 +9,7 @@ For more details to each file, click on the file topic and see, which namelist e
 | **Feature Type**            | **Format** | **Attribute  1** | **Attribute  2** | **Attribute  3** | **Attribute  4** | Attribute 5 |
 | --------------------------- | ---------- | ---------------- | ---------------- | ---------------- | ---------------- | ----------- |
 | [*Satellite Image*](#Orthoimage)           | Raster     |  RGB in 3 channels (standard, no mods needed) |||||
-| [*Terrain DHM*](#Topography-Data)               | Raster     |  Terrain height (`zt`) per pixel. |||||
+| [*Terrain DTM*](#Topography-Data)               | Raster     |  Terrain height (`zt`) per pixel. |||||
 | [*Land Cover (Bodenbedeckung, bb)*](#Land-Cover-Bodenbedeckung) | Polygon    | `OBJEKTART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
 | [*Paved Surfaces*](#Paved-or-Sealed-Surfaces)            | Polygon    | `BELAGSART` or value of `src_pav_type` in namelist      |                  |                  |                  |             |
 | [*Building Footprints*](#Buildings)       | Polygon    | `HEIGHT_TOP`     | `HEIGHT_BOT`     | `ID`             | `BLDGTYP`        |             |
@@ -35,15 +35,15 @@ This section outlines which data must be gathered in order to be able to perform
 
 | Variable             | Required Information and Format                              | Example Datasets                           |
 | -------------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| ``zt``               | DHM in **raster** format (geotiff, ascii) and sufficient resolution | swissALTI3D, NASA SRTM                     |
+| ``zt``               | DTM in **raster** format (geotiff, ascii) and sufficient resolution | swissALTI3D, NASA SRTM                     |
 | ``vegetation_type``  | land cover dataset including natural surface types, **vector** format | swissTLM3D                                 |
 | ``water_type``       | land cover dataset including water surface types, **vector** format | swissTLM3D                                 |
 | ``pavement_type``    | dataset including pavement areas, or individual files for streets, railway lines, train stations, airfields, etc., with an indication of its surface type, **vector** format | swissTLM3D, OpenStreetMap                  |
 | ``soil_type``        | information about soil types, **vector** format              | ?                                          |
 | ``surface_fraction`` | computed from vegetation, water and pavement datasets (either 0 or 1 currently possible in PALM) | -                                          |
-| ``lad``              | Single Trees, Tree Rows or Forest Information, including their height, width and shape/tree type. If these are missing, they can be possibly extracted from other datasets, **vector** (or raster) format | swissTLM3D, DHM, DTM                       |
+| ``lad``              | Single Trees, Tree Rows or Forest Information, including their height, width and shape/tree type. If these are missing, they can be possibly extracted from other datasets, **vector** (or raster) format | swissTLM3D, DTM, DSM                       |
 | `tree_id`            | Tree-ID is often included in the above mentioned datasets    |                                            |
-| `buildings_2d`       | building footprints or 2.5D/LOD1 datasets. If not available, building heights could be extracted form other datasets., **vector** format | swissBUILDINGS3D,  DOM, DTM, OpenStreetMap |
+| `buildings_2d`       | building footprints or 2.5D/LOD1 datasets. If not available, building heights could be extracted form other datasets., **vector** format | swissBUILDINGS3D,  DSM, DTM, OpenStreetMap |
 | `buildings_3d`       | see ``buildings_2d``, additionally the lower height of bridges, **vector** format | see above                                  |
 | `vegetation_pars`    | Any further available information                            |                                            |
 | `building_pars`      | Any further available information                            |                                            |
@@ -79,10 +79,10 @@ For Switzerland, source data from swisstopo are mostly available in either Switz
 The static generation script requires some data to be present in rastered form, i.e. as a geotiff. For the moment, the format needs to be **geotiff** (a .tif-File with a header containing geographical metadata) - other formats may be possible in the future. The following data can be supplied:
 
 - Orthoimage
-- Digital Surface/Height Model (DHM, DOM) (*Note: Topography only, without buildings or trees!*)
+- Digital Surface/Height Model (Digital Terrain Model DTM (german: Digitales Höhenmodell DHM or Digitales Geländemodell DGM)) (*Note: Topography only, without buildings or trees!*)
 
 optional:
-- Resolved vegetation from a digital surface model (DSM/DOM). This file should only contain trees with their height relative to the ground. 
+- Resolved vegetation from a digital surface model ( Digital Surface Model DSM (german: Digitales Oberflächenmodell DOM)). This file should only contain trees with their height relative to the ground. This could come from LIDAR-scans.
 
 
 
@@ -103,13 +103,13 @@ An orthoimage refers to a georeferenced image of the area in question. In the sc
 
 - *relevant namelist flag:* ``doterrain`` 
 
-Topography data is usually available in raster format. Notable examples are swisstopo's swissALTI3D DHM dataset with two meter resolution or NASA's SRTM Dataset with one arcsecond resolution (about 20x30m (N/E) in swiss latitudes). Note that there are various represenations of topography data available. To create a PALM static driver file, we require a DHM, a digital height model, which includes the height of the underlying topography only. Often, there is also a DTM, a digital terrain model, available, which includes features such as trees and buildings in the dataset. It is assumed that building information comes from separate data files, hence a DHM is intended to be used in conjunction with the static generation script.
+Topography data is usually available in raster format. Notable examples are swisstopo's swissALTI3D DTM dataset with two meter resolution or NASA's SRTM Dataset with one arcsecond resolution (about 20x30m (N/E) in swiss latitudes). Note that there are various represenations of topography data available. To create a PALM static driver file, we require a DTM, a digital terrain model, which includes the height of the underlying topography only. Often, there is also a DSM, a digital surface model, available, which includes features such as trees and buildings in the dataset. It is assumed that building information comes from separate data files, hence a DTM is intended to be used in conjunction with the static generation script.
 
 
 
 [[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200518222254688.png]]
 
->An extract of Switzerland from the NASA SRTM DHM dataset.
+>An extract of Switzerland from the NASA SRTM DTM dataset.
 
 
 ## Optional: Resolved Vegetation
@@ -194,7 +194,7 @@ Depending on the available source data, construct a building dataset containing 
 
 
 
-Possible workflow to forge a simple building footprint shapefile paired with LIDAR DTM-DOM data into a compliant buildings dataset:
+Possible workflow to forge a simple building footprint shapefile paired with LIDAR DTM-DSM data into a compliant buildings dataset:
 
 1. get rid of obsolete data fields, as they may slow QGIS down significantly.
 2. Create new fields ``HEIGHT_TOP``, ``HEIGHT_BOT``, ``BLDGTYP`` and ``ID``, if not yet present.
@@ -245,7 +245,7 @@ There is the possibility to provide resolved vegetation information with three f
 
 Single trees are mostly available as point features in a shape file. We need to forge this into a polygon shape file. To that end, the function "[Buffer](Useful-Information#Buffer)" (german: Puffern) can be used, which creates a circular polygon around the point feature with a defined radius. The radius can be defined for each point feature individually, which is why I recommend to include a `RADIUS` attribute for each point. The radius can be set to a bulk value and changed individually at known locations, or the information can be copied from another field if available. 
 
-The height of a single tree is represented by the fields `HEIGHT_TOP` and can also be set to a bulk value. Alternatively, if a LIDAR DTM and DOM is available, tree height can also be extracted by means of a [zonal statistics](Useful-Information#Zonal-Statistics). The parameter `HEIGHT_BOT` represents the bottom limit of the tree crown. Between those values the crown / leaf area density array is constructed corresponding the shape parameters alpha and beta.
+The height of a single tree is represented by the fields `HEIGHT_TOP` and can also be set to a bulk value. Alternatively, if a LIDAR DTM and DSM is available, tree height can also be extracted by means of a [zonal statistics](Useful-Information#Zonal-Statistics). The parameter `HEIGHT_BOT` represents the bottom limit of the tree crown. Between those values the crown / leaf area density array is constructed corresponding the shape parameters alpha and beta.
 
 
 
@@ -256,7 +256,7 @@ Possible workflow coming from a point shape file:
 3. Puffer by `RADIUS`: creates polygon shape file
 4. Add new attributes `HEIGHT_TOP` and `HEIGHT_BOT`
 5. 1. assign bulk values and be done
-   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DOM data (so trees heights are present))
+   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DSM data (so trees heights are present))
 6. Check if the performed actions make sense and are realistic.
 
 
@@ -284,7 +284,7 @@ Possible workflow from tree line shape file to a polygon shape file:
 3. Puffer by `RADIUS`: creates polygon shape file
 4. Add new attributes `HEIGHT_TOP` and `HEIGHT_BOT`
 5. 1. assign bulk values and be done
-   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DOM data (so trees heights are present))
+   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DSM data (so trees heights are present))
 6. Check if the performed actions make sense and are realistic.
 
 
@@ -299,7 +299,7 @@ Possible workflow from tree line shape file to a polygon shape file:
 - *Required attributes:* `HEIGHT_TOP`,  `HEIGHT_BOT`,  `ID` 
 - *Optional/Planned attributes:* ``OBJEKTART``, ``LAI``
 
-Larger vegetation patches, such as forests or grass fields that are higher than one or multiple grid cells can be present as polygons in the source datasets. As they are already represented as polygons, there is no need for buffering or similar techniques. However, the information may be extracted from a dataset with more than just the required information. This can be done by copying the shape file and deleting the obsolete data, in order to only retain the relevant vegetation classes. For example, the swissTLM3D BB dataset contains three types of land cover classes that can be represented by resolved vegetation: Gebüschwald/Brush Land (`OBJEKTART` 6), Forest (``OBJEKTART`` 12) and interrupted forest (``OBJEKTART`` 13). This information can be [subset](Useful-Information#Subsetting-a-Shape-File) into a new file. Again, ``HEIGHT_TOP`` and ``HEIGHT_BOT`` can be gotten by applying [zonal statistics](Useful-Information#Zonal-Statistics) using a LIDAR DTM-DOM dataset.
+Larger vegetation patches, such as forests or grass fields that are higher than one or multiple grid cells can be present as polygons in the source datasets. As they are already represented as polygons, there is no need for buffering or similar techniques. However, the information may be extracted from a dataset with more than just the required information. This can be done by copying the shape file and deleting the obsolete data, in order to only retain the relevant vegetation classes. For example, the swissTLM3D BB dataset contains three types of land cover classes that can be represented by resolved vegetation: Gebüschwald/Brush Land (`OBJEKTART` 6), Forest (``OBJEKTART`` 12) and interrupted forest (``OBJEKTART`` 13). This information can be [subset](Useful-Information#Subsetting-a-Shape-File) into a new file. Again, ``HEIGHT_TOP`` and ``HEIGHT_BOT`` can be gotten by applying [zonal statistics](Useful-Information#Zonal-Statistics) using a LIDAR DTM-DSM dataset.
 
 Possible workflow from a swissTLM BB polygon shape file to a finished resolved forests shape file:
 
@@ -308,7 +308,7 @@ Possible workflow from a swissTLM BB polygon shape file to a finished resolved f
 3. Delete the selected features.
 4. Add fields for ``HEIGHT_TOP`` and ``HEIGHT_BOT``
 5. 1. Use the [Field calculator](Useful-Information#Field-Calculator) to assign different bulk values for the height fields based on `OBJEKTART`.
-   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DOM data (so trees heights are available))
+   2. perform [Zonal statistics](Useful-Information#Zonal-Statistics) (requires LIDAR DTM minus DSM data (so trees heights are available))
 6. Check if the performed actions make sense and are realistic.
 
 
