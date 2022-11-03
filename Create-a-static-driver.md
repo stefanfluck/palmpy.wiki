@@ -147,7 +147,7 @@ Running the script in a Python IDE such as Spyder allows the have the namelist f
 The script can also be run from the command line interface, e.g. in a Linux bash environment. With activate palm environment (``source activate palmenv``), run the following code:
 
 ````bash
-python make_static_v1.py <relative path to namelist>
+python make_static.py <relative path to namelist>
 ````
 
 This will execute the stript and create the output.
