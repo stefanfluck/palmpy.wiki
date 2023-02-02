@@ -35,7 +35,7 @@ In this section all paths need to be specified to the required files. The path s
 
 | Parameter        | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
-|*input_crs_espg*     | Your source geodata has a certain CRS and an EPSG-code, which is supported by palmpy. Provide the EPSG code as an integer    |
+|*input_crs_epsg*     | Your source geodata has a certain CRS and an EPSG-code, which is supported by palmpy. Provide the EPSG code as an integer    |
 | [*modulepath*](palmpy-Installation)     | Path to the palmpy folder. Needs a trailing separator.<br />Example: ``modulepath = C:\Users\Username\Documents`` |
 | *inputfilepath*  | Path where all the input files are stored. Needs a trailing separator. |
 | *outpath*        | Path where the output files shall be saved. Needs a trailing separator.<br />Example: ``tmp = C:\Users\Username\Desktop\case\`` |
