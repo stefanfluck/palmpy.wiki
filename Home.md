@@ -1,4 +1,4 @@
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/drawing-1590586285799.svg" alt="image-20200520212714236" style="zoom: 150%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/drawing-1590586285799.svg" alt="image-20200520212714236" style="zoom: 150%;" />
 
 <br/>
 <br/>
