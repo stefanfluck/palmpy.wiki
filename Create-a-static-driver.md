@@ -23,19 +23,19 @@ This section contains top level information about the simulation.
 | *simtime*       | float                   | Used to construct the inifor namelist, that is also output when running the make_static.py script. |
 | [*veg_format*](Geodata-for-palmpy#Optional-Resolved-Vegetation) | string | Write `shp` or `tif` or `tiff` depending on which format your vegetation is. |
 | *veg_height_bot* | int | Height of lower border of tree crowns. In Zurich, this is set at three meters. |
-| *surf_data_mode* | string | (in dev branch). You can provide land use and pavement shapefiles separately or together. Write `separate` or `together` respectively. |
+| *surf_data_mode* | string | You can provide land use and pavement shapefiles separately or together. Write `separate` or `together` respectively. |
 | *src_luse_type* | string | Name of the attribute, where the surface type is defined. Default is "OBJEKTART" |
 | *src_pav_type* | string | Name of the attribute, where the pavement surface type is defined. Default is "BELAGSART" |
-|*discrete_zt*| bool | (in dev): If `True`, the terrain height will be rounded to dz*round(zt/dz) |
+|*discrete_zt*| bool | If `True`, the terrain height will be rounded to dz*round(zt/dz) |
 
 
 ## ``[paths]``
 
-In this section all paths need to be specified to the required files. The path separator that is used here is ``\`` in windows and ``/`` for linux paths. Preferrably use absolute paths.
+In this section all paths need to be specified to the required files. The path separator that is used here is ``\`` in windows and ``/`` for linux paths. Preferrably use absolute paths. Paths in the .ini File do not require to be in quotes, as the datatype will be set to string.
 
 | Parameter        | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
-|*input_crs_epsg*     | Your source geodata has a certain CRS and an EPSG-code, which is supported by palmpy. Provide the EPSG code as an integer    |
+|*input_crs_epsg*     | Your source geodata has a certain CRS and an EPSG-code, which is supported by palmpy. Provide the EPSG code as an integer.    |
 | [*modulepath*](palmpy-Installation)     | Path to the palmpy folder. Needs a trailing separator.<br />Example: ``modulepath = C:\Users\Username\Documents`` |
 | *inputfilepath*  | Path where all the input files are stored. Needs a trailing separator. |
 | *outpath*        | Path where the output files shall be saved. Needs a trailing separator.<br />Example: ``tmp = C:\Users\Username\Desktop\case\`` |
