@@ -39,6 +39,12 @@ This function converts LV95 coordinates (or LV03, in which case it adds 2'000'00
 
 
 
+- **``lon, lat = epsgtowgs84(E,N)``**
+
+This function converts any epsg coordinates into WGS84 coordinates and supersedes the above function. This is done using pyproj.
+
+
+
 - **``cutortho(filein, fileout, xmin, xmax, ymin, ymax, xres, yres)``**
 
 This function clips an orthoimage in geotiff format to the specified extents and resolutions. It does not change a coordinate reference system. This is a basic clipping tool to an external file, without further return objects in python.
