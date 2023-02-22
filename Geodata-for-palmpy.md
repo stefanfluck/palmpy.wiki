@@ -59,9 +59,9 @@ You can check which source files you can readily process with palmpy by having a
 
 | Geodata Source |Notes| Links|
 |---|---|---|
-| Datenmodell Kanton Zürich<br>DM01AVZH24 | This is open data available from the Amtlichen Vermessung of Kanton Zürich in Switzerland. Similar data might be available for other Cantons of Switzerland with minor differences. Check first if the "translation" into palm categories makes sense by checking the file in the dict folder. | https://www.stadt-zuerich.ch/geodaten/download/10016 |
-|Downscaled Switzerland Land Use/Cover Data <br>LULC_down_unige_2018| This public dataset contains a raster of switzerland in 25m resolution and maps tiles to land use classes (about 80?). Suitable for simulations of mountainous terrain. **Contains also building pixels, but mapping dict does not treat those!** Make sure you check if a lot of houses are in your domain, and if they are, treat them with a shapefile or with a suitable fillvalue. More guidance and testing to follow.|https://doi.org/10.3390/land11050615|
-|TLM|Used for swissTLM3D datasets. Rather coarse shapefile (opendata) provides information about Land use in Switzerland. |https://www.swisstopo.admin.ch/de/geodata/landscape/tlm3d.html|
+| Datenmodell Kanton Zürich<br>DM01AVZH24 | This is open data available from the Amtlichen Vermessung of Kanton Zürich in Switzerland. Similar data might be available for other Cantons of Switzerland with minor differences. Check first if the "translation" into palm categories makes sense by checking the file in the dict folder. | [City of Zurich](https://www.stadt-zuerich.ch/geodaten/download/10016) |
+|Downscaled Switzerland Land Use/Cover Data <br>LULC_down_unige_2018| This public dataset contains a raster of switzerland in 25m resolution and maps tiles to land use classes (about 80?). Suitable for simulations of mountainous terrain. **Contains also building pixels, but mapping dict does not treat those!** Make sure you check if a lot of houses are in your domain, and if they are, treat them with a shapefile or with a suitable fillvalue. More guidance and testing to follow.|[Paper](https://doi.org/10.3390/land11050615)|
+|TLM|Used for swissTLM3D datasets. Rather coarse shapefile (opendata) provides information about Land use in Switzerland. |[swisstopo](https://www.swisstopo.admin.ch/de/geodata/landscape/tlm3d.html)|
 |Tutorial|Used for tutorial case, but basically DM01AVZH24|-|
 
 
