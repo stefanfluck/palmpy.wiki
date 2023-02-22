@@ -94,7 +94,7 @@ For each domain, the following parameters shall be given.
 | *ylen*            | int     | Y extent of the domain (northwards) in meter.                |
 | *xmin*            | float   | X (Easting) coordinate position of the lower left domain corner. |
 | *ymin*            | float   | Y (Northing) coordinate position of the lower left domain corner. |
-| *zmax*            | float   | Domain vertical extent in meters.                            |
+| *zmax*            | float   | Domain vertical extent in meters. Required, since palmpy can create 3D-buildings or resolved vegetation. The z coordinate of these variables may be smaller than the total domain z extent, but not larger. If you have skyscrapers in the simulation, but only simulate the first 80m (for example), the 3D building array needs to be cut at 80m. After creating the static driver, the palm simulation namelist may contain different values than this one, but only bigger ones, not smaller ones than `zmax`|
 | *xres*            | float   | Domain resolution in X direction.                            |
 | *yres*            | float   | Domain resolution in Y direction.                            |
 | *zres*            | float   | Domain resolution in Z direction.                            |
