@@ -53,7 +53,7 @@ It is strongly recommended to set up python with the conda package management ec
 Once a running conda environment (usually named ``base``, you can check it with entering ``conda env list`` into the Anaconda Prompt (in Windows) or your regular shell (in Linux)) is present. we set up a new environment that contains all necessary packages to run palmpy. Environment are an essential tool when it comes to software development and allows to "freeze" an environment to have defined package versions and dependencies for a particular project. After the following process, an environment "palm" (or however you name it) shall be present in the conda environment list.
 
 
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200415113429165.png" style="zoom:80%;" />
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200415113429165.png" style="zoom:80%;" />
 
 >Different conda environments on a computer.
 
