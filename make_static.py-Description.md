@@ -71,12 +71,12 @@ The following flowchart provides an insight into the inner workings of the make_
 From the start to node A, the script reads the namelist, saves the provided information in lists and plots an overview of the case. Between nodes A and B, the process to create the topography and land use arrays are outlined. Between B and C, resolved vegetation and crops are handled. Between C and D, paved surfaces and buildings are set up. Between D and E, street types array is created and all arrays gathered, put into a Dataset and written to a netCDF file. After node E, the process to output the [parameter files](Create-a-static-driver#Parameter-File) and [INIFOR namelist](Create-a-static-driver#INIFOR-Namelist) is outlined.
 
 
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-1_v2.png" width="600">
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-2.png" width="600">
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-3.png" width="600">
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-4.png" width="600">
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-5.png" width="600">
-<img src="https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/flowchart_makestatic-Page-6_v2.png" width="600">
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/flowchart_makestatic-Page-1_v2.png" width="600">
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/flowchart_makestatic-Page-2.png" width="600">
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/flowchart_makestatic-Page-3.png" width="600">
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/flowchart_makestatic-Page-4.png" width="600">
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/flowchart_makestatic-Page-5.png" width="600">
+<img src="https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/flowchart_makestatic-Page-6_v2.png" width="600">
 
 
 
