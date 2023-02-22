@@ -67,7 +67,7 @@ PALM calculates all its equation on a cartesian grid, where the axes are perpend
 For Switzerland, source data from swisstopo are mostly available in either Switzerlands own CRS LV03 or LV95, which can be directly processed with the static creation script. Should locations out of Switzerland be of interest, geodata could be transformed into an EPSG coordinate system. As it is not possible to represent the whole world with a single, large conformal CRS, there is a regional EPSG coordinate system available for practically every location on earth. These EPSG CRS have a validity range, i.e. outside of these valid extents the errors get rather large, so another EPSG CRS may be more appropriate.  Another possibility is the usage of UTM coordinates.
 
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/bad_map_projection_south_america.png|ALt Text]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/bad_map_projection_south_america.png|ALt Text]]
 
 >xkcd comic #2256
 
@@ -91,7 +91,7 @@ optional:
 
 An orthoimage refers to a georeferenced image of the area in question. In the script, if an orthoimage is supplied, it is clipped to the domain extents and nest and proble locations will be plotted on it. For an example, refer to the following image.
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/domainoverview.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/domainoverview.png]]
 
 >Plot of selected domain extents and probe locations on the clipped orthoimage.
 
@@ -107,7 +107,7 @@ Topography data is usually available in raster format. Notable examples are swis
 
 
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200518222254688.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200518222254688.png]]
 
 >An extract of Switzerland from the NASA SRTM DTM dataset.
 
@@ -119,7 +119,7 @@ Topography data is usually available in raster format. Notable examples are swis
 From May 2022, it is possible to provide high resolution vegetation as raster into palmpy. For that, a digital surface model is needed that *only* contains tree height information. The tree crown bottom height is given by the parameter ``veg_height_bot``. In the city of Zurich, this height is usually 3 meters. 
 The path to the raster file is given in the ``paths`` section in the namelist, under ``veg_raster``. The alpha, beta and LAI values for each individual domain are taken from the parameters ``lai_forest``, ``a_forest``, ``b_forest``.
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/resolved_vegetation_dom.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/resolved_vegetation_dom.png]]
 > Example for rastered tree heights.
 
 
@@ -138,7 +138,7 @@ In order for the workflow to work, the vector data supplied to the script needs 
 
 - *relevant namelist flag:* ``dolandcover``
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520110159132.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200520110159132.png]]
 
 >Land Cover in the Glarner Sernftal from the swissTLM3D BB dataset, overlay with a satellite image. Note that not all surfaces are covered!
 
@@ -157,7 +157,7 @@ This file (and the [crops](#Crops) dataset described further below) will decide,
 
 *relevant namelist flag:* ``dopavedbb``
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520140942195.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200520140942195.png]]
 >Basic paved land cover around Zurich airport.
 
 - *Required feature type:* Polygon
@@ -176,7 +176,7 @@ For example, working with swissTLM3D data, to get an initial pavement/sealed sur
 
 ## Buildings
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520162929288.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200520162929288.png]]
 
 >Buildings footprints (orange) of the Zürich Zoo area, including the Masoala Halle, the Elephant Building in the north and the FIFA building in the south with various sport areas around it (green).
 
@@ -215,7 +215,7 @@ In PALM, it is possible to resolve vegetation instead of just parameterizing it.
 
 The script know where to place vegetation based on polygons provided by one to three vegetation files. The script also collects the provided vegetation information and turns it into a leaf area density array based on the supplied field values for `HEIGHT_TOP` and `HEIGHT_BOT` and some shape parameters. Assuming the tree top view corresponds to the polygon information provided to the script, the tree is rastered and will be represented as follows:
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519102238680.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200519102238680.png]]
 
 >Illustration how a tree polygon is rastered. View from above and from the side.
 
@@ -223,7 +223,7 @@ The leaf area density array will be filled between `HEIGHT_BOT` and `HEIGHT_TOP`
 
 
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/alphabeta.jpg]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/alphabeta.jpg]]
 >Resulting shapes for different alpha and beta values. A fractional tree height of 1 represents tree top, 0 the HEIGHT_BOT value, so the lower limit of the tree crown.
 
 With that, it is possible to create a variety of tree crowns. Currently, only the leaf area density is used in a palm simulation. In the future, also the basal area density of a tree will be used in calculation. This feature is not yet implemented in the script.
@@ -233,7 +233,7 @@ There is the possibility to provide resolved vegetation information with three f
 
 ### Single Trees
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519114216100.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200519114216100.png]]
 
 >Single Trees at the lakefront in Yverdon.
 
@@ -263,7 +263,7 @@ Possible workflow coming from a point shape file:
 
 ### Tree Lines
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519115259406.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200519115259406.png]]
 
 >Tree lines and single trees around Yverdon airfield.
 
@@ -292,7 +292,7 @@ Possible workflow from tree line shape file to a polygon shape file:
 
 ### Resolved Forests
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200519120612862.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200519120612862.png]]
 >A resolved forest with some visible tree lines and single trees north of the Yverdon airfield.
 
 - *Required feature type:* Polygon
@@ -303,7 +303,7 @@ Larger vegetation patches, such as forests or grass fields that are higher than 
 
 Possible workflow from a swissTLM BB polygon shape file to a finished resolved forests shape file:
 
-1. Select Objects by expression [[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520112932543.png]] (Ctrl+F3)
+1. Select Objects by expression [[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200520112932543.png]] (Ctrl+F3)
 2. Create query for ``OBJEKTART != 6 AND OBJEKTART != 12 AND OBJEKTART !=13``. This selects all objects that are **not** vegetation.
 3. Delete the selected features.
 4. Add fields for ``HEIGHT_TOP`` and ``HEIGHT_BOT``
@@ -318,7 +318,7 @@ Possible workflow from a swissTLM BB polygon shape file to a finished resolved f
 
 - *relevant namelist flag:* ``dostreettypes``
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520113539311.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200520113539311.png]]
 >Required streets dataset as polygons (extract south of Zurich airport).
 
 - *Required feature type:* Polygon
@@ -335,7 +335,7 @@ Streets appear in the static driver twofold: once as an area of paved or sealed 
 
 Possible workflow from a swissTLM3D street shape file with line features to a finished resolved forests shape file, with atmospheric simulations in mind (no emission modeling is intended):
 
-1. Drop all features where the BELAGSART is not paved (e.g. by Select by Expression [[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520112925035.png]]
+1. Drop all features where the BELAGSART is not paved (e.g. by Select by Expression [[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200520112925035.png]]
 2. Drop all features that are underground (`STUFE < 0`)
 3. Create new field ``RADIUS`` and assign values based on the ``OBJEKTART`` with the [field calculator](Useful-Information#Field-Calculator). 
 4. Buffer the dataset by the ``RADIUS``. 
@@ -346,7 +346,7 @@ Possible workflow from a swissTLM3D street shape file with line features to a fi
 
 *relevant namelist flag:* ``docropfields``
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200520155154196.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200520155154196.png]]
 >Manually recorded fields around Yverdon Airfield.
 
 - *Required feature type:* Polygon
