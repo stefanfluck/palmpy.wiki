@@ -138,7 +138,7 @@ Running the script in a Python IDE such as Spyder allows the have the namelist f
 
 
 
-[[https://github.com/stefanfluck/palmpy/blob/master/docs/palmpy-documentation.assets/image-20200527155914843.png]]
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200527155914843.png]]
 
 
 
