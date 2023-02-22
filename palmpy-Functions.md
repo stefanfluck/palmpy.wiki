@@ -39,7 +39,7 @@ This function converts LV95 coordinates (or LV03, in which case it adds 2'000'00
 
 
 
-- **``lon, lat = epsgtowgs84(E,N)``**
+- **``N, E = epsgtowgs84(E,N)``**
 
 This function converts any epsg coordinates into WGS84 coordinates and supersedes the above function. This is done using pyproj.
 
