@@ -132,17 +132,7 @@ There are two ways, how the make_static script can be executed. The script can e
 
 
 
-## Python IDE
-
-Running the script in a Python IDE such as Spyder allows the have the namelist file to be open in one tab and the script in the other. This really simplifies changes to the namelist file or also the script, should individual changes be required or some routine fails due to errors in either shape files or the script itself. The script can be run in Spyder by pressing the green run run button or pressing F5 (Spyder v4).
-
-
-
-[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200527155914843.png]]
-
-
-
-## From the Command Line Interface
+## From the Command Line Interface (simplest)
 
 The script can also be run from the command line interface, e.g. in a Linux bash environment. With activate palm environment (``source activate palmenv``), run the following code:
 
@@ -151,6 +141,16 @@ python make_static.py <relative path to namelist>
 ````
 
 This will execute the stript and create the output.
+
+
+
+## Python IDE
+
+Running the script in a Python IDE such as Spyder allows the have the namelist file to be open in one tab and the script in the other. This really simplifies changes to the namelist file or also the script, should individual changes be required or some routine fails due to errors in either shape files or the script itself. The script can be run in Spyder by pressing the green run run button or pressing F5 (Spyder v4).
+
+[[https://github.com/stefanfluck/palmpy/blob/main/docs/palmpy-documentation.assets/image-20200527155914843.png]]
+
+
 
 
 
