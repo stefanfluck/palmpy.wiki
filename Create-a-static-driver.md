@@ -84,9 +84,9 @@ In order to change vegetation, pavement, water, soil or albedo parameters indivi
 
 
 
-## ``[domain_N]``
+## ``[domain_#]``
 
-For each domain, the following parameters shall be given. 
+For each domain (domain_0, domain_1, ...), the following parameters shall be given. 
 
 | Parameter         | dtype   | Description                                                  |
 | ----------------- | ------- | ------------------------------------------------------------ |
