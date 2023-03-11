@@ -63,6 +63,7 @@ It is possible to specify probe locations in the namelist. The script will plot 
 | -------- | ----------------- | ------------------------------------------------------------ |
 | probes_E | float, float, ... | List of Easting Coordinates of a probe, separated by a comma. The first entry corresponds the first probe, and so forth. |
 | probes_N | float, float ...  | List of Northing Coordinates of a probe, separated by a comma. The first entry corresponds the first probe, and so forth. |
+|probes_name|str, str, ... | List of name strings of the probes, separated by a comma. This will be used to identify the coordinates in the parameters output file.|
 
 
 
