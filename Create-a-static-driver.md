@@ -96,7 +96,7 @@ For each domain (domain_0, domain_1, ...), the following parameters shall be giv
 | *ymin*            | float   | Y (Northing) coordinate position of the lower left domain corner. |
 | *zmax*            | float   | Domain vertical extent in meters. Required, since palmpy can create 3D-buildings or resolved vegetation. The z coordinate of these variables may be smaller than the total domain z extent, but not larger. If you have skyscrapers in the simulation, but only simulate the first 80m (for example), the 3D building array needs to be cut at 80m. After creating the static driver, the palm simulation namelist may contain different values than this one, but only bigger ones, not smaller ones than `zmax`|
 | *xres*            | float   | Domain resolution in X direction.                            |
-| *yres*            | float   | Domain resolution in Y direction.                            |
+| *yres*            | float   | Domain resolution in Y direction. Currently, only xres = yres is possible, if chosing differently check your static driver!                           |
 | *zres*            | float   | Domain resolution in Z direction.                            |
 | *doterrain*       | boolean | Create the topography height variable for this domain.       |
 | *dolandcover*     | boolean | Create vegetation_type variable for this domain.             |
